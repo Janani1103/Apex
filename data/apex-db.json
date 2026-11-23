@@ -1,0 +1,1651 @@
+{
+  "settings": {
+    "_id": "settings-singleton-01",
+    "companyName": "Apex World Foreign Employment Agencies (Pvt) Ltd",
+    "brandShortName": "APEX AGENCIES",
+    "tagline": "Connecting Talent with Global Opportunities",
+    "slbfeLicenseNumber": "SLBFE Lic. #3831 • Govt. Approved Recruitment Agency",
+    "whatsappNumber": "+94 76 943 3869",
+    "officePhone": "+94 76 943 3869",
+    "officeEmail": "careers@apexworldagencies.com",
+    "officeAddress": "No. 412, Galle Road, Colombo 03, Sri Lanka",
+    "workingHours": "Mon – Sat: 8:30 AM – 5:30 PM (Sri Lanka Standard Time)",
+    "socialLinks": {
+      "facebook": "https://facebook.com/apexworldagencies",
+      "linkedin": "https://linkedin.com/company/apexworldagencies",
+      "instagram": "https://instagram.com/apexworldagencies",
+      "youtube": "https://youtube.com/@apexworldagencies"
+    },
+    "trustMetrics": {
+      "totalDeployedWorkers": 4850,
+      "partnerCountries": 18,
+      "approvalRatePercent": 99.4,
+      "yearsOfExcellence": 14
+    },
+    "updatedBy": "Super Admin",
+    "updatedAt": "2026-11-21T04:14:35.409Z"
+  },
+  "users": [
+    {
+      "_id": "user-superadmin-01",
+      "name": "Director General — Apex World",
+      "email": "admin@apexworldagencies.com",
+      "passwordHash": "$2a$12$q/VSuifho73oitqZ87bX1O0CtWImSH90ZcnRRr7rs/6.aJpKuoQsK",
+      "role": "SUPER_ADMIN",
+      "isActive": true,
+      "lastLogin": "2026-11-21T04:14:35.410Z",
+      "createdAt": "2026-11-21T04:14:35.410Z",
+      "updatedAt": "2026-11-21T04:14:35.410Z"
+    },
+    {
+      "_id": "user-staff-02",
+      "name": "Nadeesha Perera (Senior Recruitment Officer)",
+      "email": "staff@apexworldagencies.com",
+      "passwordHash": "$2a$12$miNjjw8jTIOwmli4BS0tJebzUIRTY4bZB.7t9Ws3EG5A1j4XntDia",
+      "role": "STAFF",
+      "isActive": true,
+      "lastLogin": "2026-11-21T04:14:35.410Z",
+      "createdAt": "2026-11-21T04:14:35.410Z",
+      "updatedAt": "2026-11-21T04:14:35.410Z"
+    },
+    {
+      "_id": "user-client-01",
+      "name": "Kasun Dissanayake",
+      "email": "kasun.client@apexworld.lk",
+      "phone": "+94 77 412 8890",
+      "passwordHash": "$2a$12$X1NGsm4na8XgZ.km3Fl/1epZdrA/9UbmYmEcN4dU6BKqJarhVSKjy",
+      "role": "CLIENT",
+      "isActive": true,
+      "clientCode": "AW-CL-2026-001",
+      "linkedRecordType": "Worker",
+      "linkedRecordId": "AW-2026-001",
+      "mustChangePassword": false,
+      "lastLogin": "2026-11-21T07:30:15.738Z",
+      "createdAt": "2026-11-21T07:30:15.738Z",
+      "updatedAt": "2026-11-21T07:30:15.738Z"
+    },
+    {
+      "_id": "user-client-02",
+      "name": "Amal Wickramasinghe",
+      "email": "amal.visa@apexworld.lk",
+      "phone": "+94 77 651 2290",
+      "passwordHash": "$2a$12$X1NGsm4na8XgZ.km3Fl/1epZdrA/9UbmYmEcN4dU6BKqJarhVSKjy",
+      "role": "CLIENT",
+      "isActive": true,
+      "clientCode": "AW-CL-2026-002",
+      "linkedRecordType": "VisaInquiry",
+      "linkedRecordId": "AW-VISA-2026-001",
+      "mustChangePassword": true,
+      "lastLogin": "2026-11-21T07:30:15.738Z",
+      "createdAt": "2026-11-21T07:30:15.738Z",
+      "updatedAt": "2026-11-21T07:30:15.738Z"
+    }
+  ],
+  "workers": [
+    {
+      "_id": "worker-001",
+      "workerId": "AW-2026-001",
+      "name": "Kasun Dissanayake",
+      "jobCategory": "Engineering & Technical",
+      "roleTitle": "Senior HVAC & Chiller Plant Technician",
+      "skills": [
+        {
+          "name": "Industrial HVAC Diagnostics",
+          "score": 96
+        },
+        {
+          "name": "BMS Control Systems",
+          "score": 91
+        },
+        {
+          "name": "Brazing & Refrigerant Piping",
+          "score": 95
+        },
+        {
+          "name": "Preventive Maintenance",
+          "score": 94
+        }
+      ],
+      "skillMatrix": {
+        "technicalExpertise": 95,
+        "englishCommunication": 88,
+        "workReadiness": 98,
+        "safetyCompliance": 96
+      },
+      "overallRating": 4.9,
+      "experienceYears": 7,
+      "countryPreference": [
+        "UAE",
+        "Qatar",
+        "Saudi Arabia",
+        "Romania"
+      ],
+      "age": 31,
+      "photoUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+      "cvUrl": "/uploads/sample-cv-kasun-aw2026001.pdf",
+      "summary": "NVQ Level 5 certified HVAC Technician with 7+ years of experience maintaining centralized chiller plants in commercial towers and luxury hotels.",
+      "certifications": [
+        "NVQ Level 5 HVAC Technology",
+        "OSHA 30-Hour Industrial Safety",
+        "SLBFE Pre-Departure Certified"
+      ],
+      "languages": [
+        "English (Fluent)",
+        "Sinhala (Native)",
+        "Basic Arabic"
+      ],
+      "visibleOnWebsite": true,
+      "availabilityStatus": "Available",
+      "applicationDate": "2026-10-12T08:00:00.000Z",
+      "visaStatus": "In Progress",
+      "documentsReceived": true,
+      "missingDocuments": [],
+      "whatsappNumber": "+94 77 412 8890",
+      "notes": "Passport valid until 2033. Ready for immediate flight within 14 days of visa issuance.",
+      "showInSuccessStories": false,
+      "deployedCountry": "",
+      "deployedCompany": "",
+      "testimonial": "",
+      "salarySecured": "",
+      "createdAt": "2026-10-12T08:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "_id": "worker-002",
+      "workerId": "AW-2026-002",
+      "name": "Chathura Jayawardena",
+      "jobCategory": "Construction & Civil",
+      "roleTitle": "6G Certified TIG / MIG Structural Welder",
+      "skills": [
+        {
+          "name": "6G Pipe & Structural Welding",
+          "score": 97
+        },
+        {
+          "name": "TIG / MIG / SMAW Mastery",
+          "score": 95
+        },
+        {
+          "name": "Blueprint & Isometric Reading",
+          "score": 90
+        },
+        {
+          "name": "NDT Inspection Readiness",
+          "score": 93
+        }
+      ],
+      "skillMatrix": {
+        "technicalExpertise": 97,
+        "englishCommunication": 84,
+        "workReadiness": 96,
+        "safetyCompliance": 98
+      },
+      "overallRating": 4.9,
+      "experienceYears": 6,
+      "countryPreference": [
+        "Romania",
+        "Poland",
+        "UAE",
+        "Qatar"
+      ],
+      "age": 29,
+      "photoUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
+      "cvUrl": "/uploads/sample-cv-chathura-aw2026002.pdf",
+      "summary": "Lloyd’s Register tested 6G Pipe & Structural Welder experienced in refinery shutdowns, shipyard fabrication, and heavy steel infrastructure.",
+      "certifications": [
+        "AWS Certified Welder (6G)",
+        "NVQ Level 4 Welding",
+        "Confined Space Safety Pass"
+      ],
+      "languages": [
+        "English (Conversational)",
+        "Sinhala (Native)"
+      ],
+      "visibleOnWebsite": true,
+      "availabilityStatus": "Available",
+      "applicationDate": "2026-10-15T08:00:00.000Z",
+      "visaStatus": "Not Started",
+      "documentsReceived": true,
+      "missingDocuments": [],
+      "whatsappNumber": "+94 71 893 4421",
+      "notes": "Practical trade test video verified with 98% X-ray pass record.",
+      "showInSuccessStories": false,
+      "deployedCountry": "",
+      "deployedCompany": "",
+      "testimonial": "",
+      "salarySecured": "",
+      "createdAt": "2026-10-15T08:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "_id": "worker-003",
+      "workerId": "AW-2026-003",
+      "name": "Dilani Wijesinghe",
+      "jobCategory": "Healthcare & Caregiving",
+      "roleTitle": "Registered Geriatric Nurse & Elderly Care Specialist",
+      "skills": [
+        {
+          "name": "Clinical Patient Monitoring",
+          "score": 96
+        },
+        {
+          "name": "Dementia & Rehabilitation Care",
+          "score": 94
+        },
+        {
+          "name": "Emergency First Aid & CPR / BLS",
+          "score": 98
+        },
+        {
+          "name": "Patient Mobility & Empathy",
+          "score": 97
+        }
+      ],
+      "skillMatrix": {
+        "technicalExpertise": 95,
+        "englishCommunication": 93,
+        "workReadiness": 97,
+        "safetyCompliance": 99
+      },
+      "overallRating": 5,
+      "experienceYears": 5,
+      "countryPreference": [
+        "Japan",
+        "UK",
+        "Singapore",
+        "UAE"
+      ],
+      "age": 28,
+      "photoUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+      "cvUrl": "/uploads/sample-cv-dilani-aw2026003.pdf",
+      "summary": "BSc Nursing Diploma holder & JLPT N4 certified caregiver with 5 years in private hospital critical care and elderly rehabilitation units.",
+      "certifications": [
+        "SLMC Nursing Registration",
+        "JLPT N4 Japanese Proficiency",
+        "American Heart Assoc. BLS"
+      ],
+      "languages": [
+        "English (Fluent)",
+        "Japanese (JLPT N4)",
+        "Sinhala (Native)"
+      ],
+      "visibleOnWebsite": true,
+      "availabilityStatus": "Available",
+      "applicationDate": "2026-10-20T08:00:00.000Z",
+      "visaStatus": "Approved",
+      "documentsReceived": true,
+      "missingDocuments": [],
+      "whatsappNumber": "+94 76 322 1900",
+      "notes": "Top candidate in October caregiving cohort. Police clearance and GAMCA medical completed.",
+      "showInSuccessStories": false,
+      "deployedCountry": "",
+      "deployedCompany": "",
+      "testimonial": "",
+      "salarySecured": "",
+      "createdAt": "2026-10-20T08:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "_id": "worker-004",
+      "workerId": "AW-2026-004",
+      "name": "Roshan Bandara",
+      "jobCategory": "Hospitality & Culinary",
+      "roleTitle": "Sous Chef — Continental & Pan-Asian Cuisine",
+      "skills": [
+        {
+          "name": "5-Star Kitchen Operations",
+          "score": 95
+        },
+        {
+          "name": "HACCP Food Safety Management",
+          "score": 98
+        },
+        {
+          "name": "Menu Engineering & Costing",
+          "score": 90
+        },
+        {
+          "name": "High-Volume Banquet Execution",
+          "score": 94
+        }
+      ],
+      "skillMatrix": {
+        "technicalExpertise": 94,
+        "englishCommunication": 91,
+        "workReadiness": 96,
+        "safetyCompliance": 98
+      },
+      "overallRating": 4.8,
+      "experienceYears": 8,
+      "countryPreference": [
+        "UAE",
+        "Maldives",
+        "Qatar",
+        "Cyprus"
+      ],
+      "age": 34,
+      "photoUrl": "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80",
+      "cvUrl": "/uploads/sample-cv-roshan-aw2026004.pdf",
+      "summary": "SLITHM Culinary Graduate with 8 years in 5-star resort kitchens across Colombo and Maldives. Expert in HACCP standards and brigade leadership.",
+      "certifications": [
+        "SLITHM Professional Cookery Diploma",
+        "CIEH Level 3 HACCP Food Safety"
+      ],
+      "languages": [
+        "English (Fluent)",
+        "Sinhala (Native)"
+      ],
+      "visibleOnWebsite": false,
+      "availabilityStatus": "Available",
+      "applicationDate": "2026-10-24T08:00:00.000Z",
+      "visaStatus": "Not Started",
+      "documentsReceived": true,
+      "missingDocuments": [],
+      "whatsappNumber": "+94 77 901 3345",
+      "notes": "Portfolio of signature dishes and resort reference letters verified.",
+      "showInSuccessStories": false,
+      "deployedCountry": "",
+      "deployedCompany": "",
+      "testimonial": "",
+      "salarySecured": "",
+      "createdAt": "2026-10-24T08:00:00.000Z",
+      "updatedAt": "2026-11-23T04:16:32.307Z"
+    },
+    {
+      "_id": "worker-005",
+      "workerId": "AW-2026-005",
+      "name": "Mohamed Riyaz",
+      "jobCategory": "Aviation & Logistics",
+      "roleTitle": "Heavy Reach Stacker & Warehouse Fleet Operator",
+      "skills": [
+        {
+          "name": "Heavy Forklift & Reach Stacker",
+          "score": 96
+        },
+        {
+          "name": "WMS Barcode & Inventory Systems",
+          "score": 89
+        },
+        {
+          "name": "Air Cargo Palletizing (ULD)",
+          "score": 94
+        },
+        {
+          "name": "Zero-Incident Fleet Safety",
+          "score": 97
+        }
+      ],
+      "skillMatrix": {
+        "technicalExpertise": 94,
+        "englishCommunication": 87,
+        "workReadiness": 97,
+        "safetyCompliance": 97
+      },
+      "overallRating": 4.8,
+      "experienceYears": 6,
+      "countryPreference": [
+        "UAE",
+        "Saudi Arabia",
+        "Kuwait",
+        "Qatar"
+      ],
+      "age": 32,
+      "photoUrl": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
+      "cvUrl": "/uploads/sample-cv-riyaz-aw2026005.pdf",
+      "summary": "Holder of valid GCC & Sri Lankan Heavy Machinery license with 6 years handling air cargo ULD loaders and port container reach stackers.",
+      "certifications": [
+        "Heavy Vehicle & Crane License",
+        "IATA Air Cargo Handling Basics",
+        "Defensive Driving Permit"
+      ],
+      "languages": [
+        "English (Fluent)",
+        "Arabic (Conversational)",
+        "Tamil (Native)",
+        "Sinhala (Fluent)"
+      ],
+      "visibleOnWebsite": true,
+      "availabilityStatus": "Available",
+      "applicationDate": "2026-10-28T08:00:00.000Z",
+      "visaStatus": "In Progress",
+      "documentsReceived": true,
+      "missingDocuments": [],
+      "whatsappNumber": "+94 75 612 7781",
+      "notes": "Previous 2-year GCC contract completed with Certificate of Appreciation.",
+      "showInSuccessStories": false,
+      "deployedCountry": "",
+      "deployedCompany": "",
+      "testimonial": "",
+      "salarySecured": "",
+      "createdAt": "2026-10-28T08:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "_id": "worker-006",
+      "workerId": "AW-2026-006",
+      "name": "Tharindu Senanayake",
+      "jobCategory": "Engineering & Technical",
+      "roleTitle": "Industrial PLC & Automation Electrician",
+      "skills": [
+        {
+          "name": "Siemens & Allen-Bradley PLC",
+          "score": 93
+        },
+        {
+          "name": "3-Phase Switchgear & MCC Panels",
+          "score": 96
+        },
+        {
+          "name": "VFD Motor Commissioning",
+          "score": 92
+        },
+        {
+          "name": "Electrical Schematic Troubleshooting",
+          "score": 95
+        }
+      ],
+      "skillMatrix": {
+        "technicalExpertise": 95,
+        "englishCommunication": 90,
+        "workReadiness": 94,
+        "safetyCompliance": 97
+      },
+      "overallRating": 4.9,
+      "experienceYears": 5,
+      "countryPreference": [
+        "Romania",
+        "Germany",
+        "UAE",
+        "Qatar"
+      ],
+      "age": 27,
+      "photoUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+      "cvUrl": "/uploads/sample-cv-tharindu-aw2026006.pdf",
+      "summary": "German Tech (CGTTI) graduated Industrial Electrician specializing in automated production lines, MCC panel assembly, and PLC troubleshooting.",
+      "certifications": [
+        "CGTTI Industrial Electrical Diploma",
+        "High Voltage Safety Certification"
+      ],
+      "languages": [
+        "English (Fluent)",
+        "Sinhala (Native)"
+      ],
+      "visibleOnWebsite": true,
+      "availabilityStatus": "Available",
+      "applicationDate": "2026-11-01T08:00:00.000Z",
+      "visaStatus": "Not Started",
+      "documentsReceived": true,
+      "missingDocuments": [],
+      "whatsappNumber": "+94 70 218 9940",
+      "notes": "CGTTI transcript apostilled by Ministry of Foreign Affairs.",
+      "showInSuccessStories": false,
+      "deployedCountry": "",
+      "deployedCompany": "",
+      "testimonial": "",
+      "salarySecured": "",
+      "createdAt": "2026-11-01T08:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "_id": "worker-007",
+      "workerId": "AW-2026-007",
+      "name": "Nuwan Pradeep Kumara",
+      "jobCategory": "Aviation & Logistics",
+      "roleTitle": "Aircraft Ground Support Equipment (GSE) Technician",
+      "skills": [
+        {
+          "name": "GSE Hydraulics & Diesel Systems",
+          "score": 96
+        },
+        {
+          "name": "Ramp Safety & Airside Operations",
+          "score": 98
+        },
+        {
+          "name": "Preventive Fleet Servicing",
+          "score": 94
+        }
+      ],
+      "skillMatrix": {
+        "technicalExpertise": 96,
+        "englishCommunication": 90,
+        "workReadiness": 99,
+        "safetyCompliance": 99
+      },
+      "overallRating": 5,
+      "experienceYears": 6,
+      "countryPreference": [
+        "UAE"
+      ],
+      "age": 30,
+      "photoUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+      "cvUrl": "/uploads/sample-cv-nuwan-aw2026007.pdf",
+      "summary": "Deployed to Dubai International Airport Ground Handling division via Apex World Agencies.",
+      "certifications": [
+        "CGTTI Auto-Mechanical Diploma",
+        "Airside Driving & Safety Permit"
+      ],
+      "languages": [
+        "English (Fluent)",
+        "Sinhala (Native)"
+      ],
+      "visibleOnWebsite": true,
+      "availabilityStatus": "Deployed",
+      "applicationDate": "2026-06-10T08:00:00.000Z",
+      "visaStatus": "Approved",
+      "documentsReceived": true,
+      "missingDocuments": [],
+      "whatsappNumber": "+94 77 112 4590",
+      "notes": "Successfully deployed to Dubai on 2026-08-15.",
+      "showInSuccessStories": true,
+      "deployedCountry": "United Arab Emirates (Dubai)",
+      "deployedCompany": "Emirates Ground Services Contracting",
+      "deploymentDate": "2026-08-15T00:00:00.000Z",
+      "salarySecured": "$1,450 / month + Overtime & Housing",
+      "testimonial": "Apex World handled my entire Dubai visa, SLBFE registration, and trade test with 100% transparency. Within 45 days of my interview in Colombo, I was working airside in Dubai with a tax-free salary.",
+      "createdAt": "2026-06-10T08:00:00.000Z",
+      "updatedAt": "2026-11-23T04:35:51.563Z"
+    },
+    {
+      "_id": "worker-008",
+      "workerId": "AW-2026-008",
+      "name": "Sachini Madushika",
+      "jobCategory": "Healthcare & Caregiving",
+      "roleTitle": "Senior Caregiver & Rehabilitation Assistant",
+      "skills": [
+        {
+          "name": "Elderly Assisted Living Care",
+          "score": 97
+        },
+        {
+          "name": "Japanese N4 Communication",
+          "score": 91
+        },
+        {
+          "name": "Vital Signs & Medication Charting",
+          "score": 95
+        }
+      ],
+      "skillMatrix": {
+        "technicalExpertise": 95,
+        "englishCommunication": 89,
+        "workReadiness": 98,
+        "safetyCompliance": 98
+      },
+      "overallRating": 4.9,
+      "experienceYears": 4,
+      "countryPreference": [
+        "Japan"
+      ],
+      "age": 26,
+      "photoUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+      "cvUrl": "/uploads/sample-cv-sachini-aw2026008.pdf",
+      "summary": "Placed at Sakura Medical & Senior Care Group in Osaka, Japan under SSW Visa.",
+      "certifications": [
+        "SSW Nursing Care Prometric Pass",
+        "JLPT N4 Certificate",
+        "NVQ Level 4 Caregiver"
+      ],
+      "languages": [
+        "Japanese (N4)",
+        "English (Fluent)",
+        "Sinhala (Native)"
+      ],
+      "visibleOnWebsite": false,
+      "availabilityStatus": "Deployed",
+      "applicationDate": "2026-05-04T08:00:00.000Z",
+      "visaStatus": "Approved",
+      "documentsReceived": true,
+      "missingDocuments": [],
+      "whatsappNumber": "+94 71 554 9023",
+      "notes": "SSW Visa stamped and deployed to Osaka.",
+      "showInSuccessStories": true,
+      "deployedCountry": "Japan (Osaka)",
+      "deployedCompany": "Sakura Medical & Senior Care Holdings",
+      "deploymentDate": "2026-09-02T00:00:00.000Z",
+      "salarySecured": "¥245,000 / month + Full Insurance",
+      "testimonial": "From my Japanese interview coaching to my COE and visa stamping, the officers at Apex World treated me like family. I am now earning over Rs. 500,000 equivalent per month in Osaka safely.",
+      "createdAt": "2026-05-04T08:00:00.000Z",
+      "updatedAt": "2026-11-23T04:16:43.545Z"
+    },
+    {
+      "_id": "worker-009",
+      "workerId": "AW-2026-009",
+      "name": "Dinesh Karunaratne",
+      "jobCategory": "Construction & Civil",
+      "roleTitle": "Civil Foreman & Finishing Supervisor",
+      "skills": [
+        {
+          "name": "Site Crew Supervision (40+ Crew)",
+          "score": 95
+        },
+        {
+          "name": "AutoCAD & Structural Drawings",
+          "score": 92
+        },
+        {
+          "name": "EU HSE Safety Compliance",
+          "score": 96
+        }
+      ],
+      "skillMatrix": {
+        "technicalExpertise": 94,
+        "englishCommunication": 88,
+        "workReadiness": 97,
+        "safetyCompliance": 96
+      },
+      "overallRating": 4.9,
+      "experienceYears": 9,
+      "countryPreference": [
+        "Romania"
+      ],
+      "age": 36,
+      "photoUrl": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80",
+      "cvUrl": "/uploads/sample-cv-dinesh-aw2026009.pdf",
+      "summary": "Deployed to Bucharest Commercial Infrastructure Project in Romania.",
+      "certifications": [
+        "NCT Civil Engineering",
+        "IOSH Managing Safely"
+      ],
+      "languages": [
+        "English (Fluent)",
+        "Sinhala (Native)"
+      ],
+      "visibleOnWebsite": true,
+      "availabilityStatus": "Deployed",
+      "applicationDate": "2026-07-01T08:00:00.000Z",
+      "visaStatus": "Approved",
+      "documentsReceived": true,
+      "missingDocuments": [],
+      "whatsappNumber": "+94 77 889 2310",
+      "notes": "Work permit & D-visa approved in Bucharest.",
+      "showInSuccessStories": true,
+      "deployedCountry": "Romania (Bucharest)",
+      "deployedCompany": "Danube Construct & Infrastructure SRL",
+      "deploymentDate": "2026-09-25T00:00:00.000Z",
+      "salarySecured": "€1,350 Net / month + Free Housing & Meals",
+      "testimonial": "Many agencies promise European work permits and delay for years, but Apex World delivered my Romanian work permit and embassy appointment on schedule. Best licensed agency in Sri Lanka!",
+      "createdAt": "2026-07-01T08:00:00.000Z",
+      "updatedAt": "2026-11-23T04:17:03.086Z"
+    },
+    {
+      "_id": "worker-010",
+      "workerId": "AW-2026-010",
+      "name": "chaminda Gunawardena",
+      "jobCategory": "Hospitality & Culinary",
+      "roleTitle": "Fine Dining Restaurant Supervisor & Mixologist",
+      "skills": [
+        {
+          "name": "Luxury Guest Relations",
+          "score": 97
+        },
+        {
+          "name": "Micros POS & Inventory Control",
+          "score": 93
+        },
+        {
+          "name": "VIP Banquet Coordination",
+          "score": 95
+        }
+      ],
+      "skillMatrix": {
+        "technicalExpertise": 94,
+        "englishCommunication": 96,
+        "workReadiness": 98,
+        "safetyCompliance": 95
+      },
+      "overallRating": 4.9,
+      "experienceYears": 6,
+      "countryPreference": [
+        "Qatar"
+      ],
+      "age": 29,
+      "photoUrl": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80",
+      "cvUrl": "/uploads/sample-cv-chaminda-aw2026010.pdf",
+      "summary": "Deployed to 5-Star Lusail Marina Hospitality Group in Doha, Qatar.",
+      "certifications": [
+        "SLITHM Food & Beverage Operations",
+        "WSET Level 2 Hospitality Award"
+      ],
+      "languages": [
+        "English (Fluent)",
+        "French (Basic)",
+        "Sinhala (Native)"
+      ],
+      "visibleOnWebsite": false,
+      "availabilityStatus": "Deployed",
+      "applicationDate": "2026-07-19T08:00:00.000Z",
+      "visaStatus": "Approved",
+      "documentsReceived": true,
+      "missingDocuments": [],
+      "whatsappNumber": "+94 76 742 1188",
+      "notes": "Deployed to Doha Lusail Marina Hotel.",
+      "showInSuccessStories": true,
+      "deployedCountry": "Qatar (Doha)",
+      "deployedCompany": "Lusail Royal Hospitality Group",
+      "deploymentDate": "2026-10-08T00:00:00.000Z",
+      "salarySecured": "QAR 4,800 / month + Service Charge & Tips",
+      "testimonial": "Zero hidden charges and direct interview with the Doha Hotel HR Director! Apex World guided me at every step up to boarding my flight at BIA.",
+      "createdAt": "2026-07-19T08:00:00.000Z",
+      "updatedAt": "2026-10-08T10:00:00.000Z"
+    }
+  ],
+  "jobs": [
+    {
+      "_id": "job-001",
+      "jobId": "JOB-2026-101",
+      "title": "Senior HVAC & Chiller Plant Technicians",
+      "country": "United Arab Emirates",
+      "city": "Dubai & Abu Dhabi",
+      "category": "Engineering & Technical",
+      "headcount": 25,
+      "salaryRange": "$1,100 – $1,450 / Month (Tax-Free)",
+      "salaryMin": 1100,
+      "salaryMax": 1450,
+      "currency": "USD",
+      "contractDuration": "2 Years (Renewable)",
+      "description": "Leading Facilities Management & District Cooling enterprise in Dubai seeks experienced Sri Lankan HVAC & Chiller Technicians for commercial skyscrapers and airport terminals.",
+      "requirements": [
+        "NVQ Level 4/5 or German Tech / Technical College Diploma in HVAC",
+        "Minimum 3+ years hands-on experience with centrifugal/screw chillers & BMS",
+        "Age 23 – 42 years with valid Sri Lankan passport",
+        "Good practical English communication skills"
+      ],
+      "benefits": [
+        "Free Air-Conditioned Bachelor Accommodation",
+        "Free Duty Meals & Company Transport",
+        "UAE Labor Law Medical Insurance & Overtime (1.5x)",
+        "Joining & Biennial Return Air Tickets Provided"
+      ],
+      "employerCompany": "Gulf Cooling & Facilities Management LLC",
+      "employerContactPerson": "Eng. Khalid Al-Mansoor",
+      "employerEmail": "recruitment@gulfcooling.ae",
+      "employerWhatsapp": "+971 50 443 9981",
+      "status": "Active",
+      "featured": true,
+      "urgent": true,
+      "submittedByEmployer": false,
+      "createdAt": "2026-11-05T09:00:00.000Z",
+      "updatedAt": "2026-11-18T09:00:00.000Z"
+    },
+    {
+      "_id": "job-002",
+      "jobId": "JOB-2026-102",
+      "title": "6G Certified Structural & Pipe Welders (EU Work Permit)",
+      "country": "Romania",
+      "city": "Bucharest & Constanța",
+      "category": "Construction & Civil",
+      "headcount": 40,
+      "salaryRange": "€1,100 – €1,400 Net / Month",
+      "salaryMin": 1100,
+      "salaryMax": 1400,
+      "currency": "EUR",
+      "contractDuration": "2 Years (EU Residency Path)",
+      "description": "Immediate vacancies for MIG/MAG and TIG 6G Welders for a major European industrial steel & shipbuilding consortium in Romania. Full Romanian Work Permit sponsored.",
+      "requirements": [
+        "Proven 3+ years experience in MIG/TIG/SMAW structural or pipe welding",
+        "Ability to pass live trade test video inspection in Colombo",
+        "Clean Police Clearance Certificate required for Romanian Embassy visa"
+      ],
+      "benefits": [
+        "100% Free Work Permit Sponsorship",
+        "Free Heated Shared Apartment & 2 Daily Hot Meals",
+        "Full European Health Insurance & Paid Annual Leave",
+        "Overtime paid at 175% hourly rate"
+      ],
+      "employerCompany": "Danube Heavy Engineering SRL",
+      "employerContactPerson": "Alexandru Ionescu",
+      "employerEmail": "hr@danube-eng.ro",
+      "employerWhatsapp": "+40 722 910 331",
+      "status": "Active",
+      "featured": true,
+      "urgent": true,
+      "submittedByEmployer": false,
+      "createdAt": "2026-11-08T09:00:00.000Z",
+      "updatedAt": "2026-11-18T09:00:00.000Z"
+    },
+    {
+      "_id": "job-003",
+      "jobId": "JOB-2026-103",
+      "title": "SSW Certified Elderly Caregivers & Nursing Assistants",
+      "country": "Japan",
+      "city": "Osaka & Nagoya",
+      "category": "Healthcare & Caregiving",
+      "headcount": 18,
+      "salaryRange": "¥220,000 – ¥255,000 / Month",
+      "salaryMin": 1480,
+      "salaryMax": 1720,
+      "currency": "JPY",
+      "contractDuration": "3 – 5 Years (SSW Visa)",
+      "description": "Prestigious Japanese senior rehabilitation network recruiting empathetic Sri Lankan caregivers under the Specified Skilled Worker (SSW) program.",
+      "requirements": [
+        "JLPT N4 or JFT-Basic Japanese Language pass",
+        "Nursing Care Skills & Japanese Nursing Care Prometric Exam pass (or nursing diploma)",
+        "Age 21 – 36 years with compassionate patient care attitude"
+      ],
+      "benefits": [
+        "Subsidized Private Studio Apartment near facility",
+        "Japanese National Health Insurance & Pension Enrollment",
+        "Paid Annual Bonus (2x yearly performance bonus)",
+        "Full Airfare & Airport Pickup in Osaka"
+      ],
+      "employerCompany": "Sakura Medical & Senior Care Holdings",
+      "employerContactPerson": "Kenji Takahashi",
+      "employerEmail": "global-hr@sakuracare.jp",
+      "employerWhatsapp": "+81 90 4122 8810",
+      "status": "Active",
+      "featured": true,
+      "urgent": false,
+      "submittedByEmployer": false,
+      "createdAt": "2026-11-10T09:00:00.000Z",
+      "updatedAt": "2026-11-18T09:00:00.000Z"
+    },
+    {
+      "_id": "job-004",
+      "jobId": "JOB-2026-104",
+      "title": "5-Star Resort Chefs (CDP / Demi Chef / Commis I)",
+      "country": "Qatar",
+      "city": "Doha (Lusail Marina)",
+      "category": "Hospitality & Culinary",
+      "headcount": 30,
+      "salaryRange": "$950 – $1,500 / Month + Service Charge",
+      "salaryMin": 950,
+      "salaryMax": 1500,
+      "currency": "USD",
+      "contractDuration": "2 Years",
+      "description": "Ultra-luxury beachfront hotel & convention complex in Doha seeks skilled culinary professionals across Continental, Pastry, and Asian Hot Kitchen sections.",
+      "requirements": [
+        "Hotel School Diploma or minimum 3 years in 4/5-star hotel kitchens",
+        "Strong knowledge of HACCP kitchen hygiene protocols",
+        "Conversational English required"
+      ],
+      "benefits": [
+        "5-Star Staff Village with Gym, Pool & Wi-Fi",
+        "3 Duty Meals Daily & Uniform Laundry",
+        "Monthly Service Charge & Tips",
+        "Direct Free Visa & Flight Ticket"
+      ],
+      "employerCompany": "Lusail Royal Hospitality Group",
+      "employerContactPerson": "Tariq Al-Thani",
+      "employerEmail": "careers@lusailroyal.qa",
+      "employerWhatsapp": "+974 5512 9088",
+      "status": "Active",
+      "featured": true,
+      "urgent": false,
+      "submittedByEmployer": false,
+      "createdAt": "2026-11-12T09:00:00.000Z",
+      "updatedAt": "2026-11-18T09:00:00.000Z"
+    },
+    {
+      "_id": "job-005",
+      "jobId": "JOB-2026-105",
+      "title": "Airport Air Cargo Loaders & Heavy Forklift Operators",
+      "country": "Saudi Arabia",
+      "city": "Riyadh & Jeddah",
+      "category": "Aviation & Logistics",
+      "headcount": 50,
+      "salaryRange": "$850 – $1,200 / Month + Overtime",
+      "salaryMin": 850,
+      "salaryMax": 1200,
+      "currency": "USD",
+      "contractDuration": "2 Years",
+      "description": "International Aviation Cargo Logistics hub in Riyadh & Jeddah expanding airside ground operations ahead of Vision 2030 aviation expansion.",
+      "requirements": [
+        "Valid Heavy Vehicle / Forklift License (GCC or Sri Lanka)",
+        "2+ years warehouse, port, or air cargo logistics experience",
+        "Physically fit and able to pass GAMCA medical examination"
+      ],
+      "benefits": [
+        "Free Company Housing & Airfield Shuttle Transport",
+        "Guaranteed Overtime Hours & Shift Allowances",
+        "Medical Insurance & Paid Annual Vacation"
+      ],
+      "employerCompany": "Kingdom SkyCargo Logistics KSA",
+      "employerContactPerson": "Faisal Al-Harbi",
+      "employerEmail": "talent@kingdomskycargo.sa",
+      "employerWhatsapp": "+966 55 819 2201",
+      "status": "Active",
+      "featured": false,
+      "urgent": true,
+      "submittedByEmployer": false,
+      "createdAt": "2026-11-14T09:00:00.000Z",
+      "updatedAt": "2026-11-18T09:00:00.000Z"
+    },
+    {
+      "_id": "job-006",
+      "jobId": "JOB-2026-106",
+      "title": "Industrial PLC Electricians & Switchgear Technicians",
+      "country": "United Arab Emirates",
+      "city": "Sharjah & Dubai Industrial City",
+      "category": "Engineering & Technical",
+      "headcount": 15,
+      "salaryRange": "$1,200 – $1,600 / Month",
+      "salaryMin": 1200,
+      "salaryMax": 1600,
+      "currency": "USD",
+      "contractDuration": "2 Years",
+      "description": "Foreign employer manpower demand submitted directly for automated packaging and manufacturing plants in Dubai Industrial City.",
+      "requirements": [
+        "NVQ Level 4/5 or CGTTI Electrical Engineering",
+        "Experience wiring MCC panels, VFDs, and PLC automation cabinets"
+      ],
+      "benefits": [
+        "Free Accommodation & Transport",
+        "Medical Insurance & Annual Ticket Allowance"
+      ],
+      "employerCompany": "Emirates Automation Systems FZE",
+      "employerContactPerson": "Marcus Vance (Operations Director)",
+      "employerEmail": "m.vance@emiratesautomation.ae",
+      "employerWhatsapp": "+971 52 990 1122",
+      "status": "Pending Approval",
+      "featured": false,
+      "urgent": true,
+      "submittedByEmployer": true,
+      "createdAt": "2026-11-19T14:00:00.000Z",
+      "updatedAt": "2026-11-19T14:00:00.000Z"
+    }
+  ],
+  "applications": [
+    {
+      "_id": "app-001",
+      "applicationId": "APP-2026-501",
+      "fullName": "Sahan Perera",
+      "age": 27,
+      "whatsappNumber": "+94 77 540 1290",
+      "email": "sahan.perera99@gmail.com",
+      "jobCategory": "Engineering & Technical",
+      "jobId": "JOB-2026-101",
+      "jobTitle": "Senior HVAC & Chiller Plant Technicians",
+      "skills": [
+        "Chiller Maintenance",
+        "AHU Servicing",
+        "Copper Brazing",
+        "BMS Monitoring"
+      ],
+      "experienceYears": 4,
+      "preferredCountry": "United Arab Emirates",
+      "passportStatus": "Valid Passport",
+      "medicalStatus": "GAMCA / Fit",
+      "cvUrl": "/uploads/cv-sahan-perera.pdf",
+      "photoUrl": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=600&q=80",
+      "coverNote": "Completed NVQ Level 4 in Refrigeration & Air Conditioning with 4 years at Cinnamon Grand Engineering team.",
+      "status": "Shortlisted",
+      "convertedWorkerId": "",
+      "createdAt": "2026-11-19T09:30:00.000Z",
+      "updatedAt": "2026-11-19T09:30:00.000Z"
+    },
+    {
+      "_id": "app-002",
+      "applicationId": "APP-2026-502",
+      "fullName": "Kavindi Jayasuriya",
+      "age": 25,
+      "whatsappNumber": "+94 71 398 4412",
+      "email": "kavindi.care@gmail.com",
+      "jobCategory": "Healthcare & Caregiving",
+      "jobId": "JOB-2026-103",
+      "jobTitle": "SSW Certified Elderly Caregivers & Nursing Assistants",
+      "skills": [
+        "Geriatric Nursing",
+        "JLPT N4 Japanese",
+        "Patient Rehabilitation",
+        "First Aid BLS"
+      ],
+      "experienceYears": 3,
+      "preferredCountry": "Japan",
+      "passportStatus": "Valid Passport",
+      "medicalStatus": "GAMCA / Fit",
+      "cvUrl": "/uploads/cv-kavindi-jayasuriya.pdf",
+      "photoUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+      "coverNote": "Passed JLPT N4 and SSW Nursing Care Prometric exam in October 2026. Ready for immediate interview.",
+      "status": "New",
+      "convertedWorkerId": "",
+      "createdAt": "2026-11-20T11:15:00.000Z",
+      "updatedAt": "2026-11-20T11:15:00.000Z"
+    }
+  ],
+  "employerRequests": [
+    {
+      "_id": "req-001",
+      "requestId": "REQ-2026-801",
+      "companyName": "Al-Futtaim Engineering & Technologies",
+      "country": "United Arab Emirates",
+      "contactPerson": "Hassan Al-Mazrouei (Head of Talent Acquisition)",
+      "email": "h.almazrouei@alfuttaim-eng.ae",
+      "whatsappNumber": "+971 50 882 3419",
+      "workerId": "AW-2026-001",
+      "workerName": "Kasun Dissanayake",
+      "workerCategory": "Engineering & Technical",
+      "requiredCount": 5,
+      "offeredSalary": "$1,400 / Month + Free Housing",
+      "notes": "We would like to schedule a Zoom technical interview with Kasun Dissanayake (AW-2026-001) and 4 more HVAC technicians of similar rating this week.",
+      "status": "Pending",
+      "createdAt": "2026-11-20T07:45:00.000Z",
+      "updatedAt": "2026-11-20T07:45:00.000Z"
+    },
+    {
+      "_id": "req-002",
+      "requestId": "REQ-2026-802",
+      "companyName": "Carpathia Steel & Naval Shipyard SRL",
+      "country": "Romania",
+      "contactPerson": "Elena Dumitrescu",
+      "email": "elena.d@carpathiasteel.ro",
+      "whatsappNumber": "+40 744 128 900",
+      "workerId": "AW-2026-002",
+      "workerName": "Chathura Jayawardena",
+      "workerCategory": "Construction & Civil",
+      "requiredCount": 12,
+      "offeredSalary": "€1,300 Net + Accommodation",
+      "notes": "Impressed by Chathura Jayawardena’s 97% technical weld proficiency score. Please reserve him and send dossier for 12 more 6G welders.",
+      "status": "Contacted",
+      "createdAt": "2026-11-19T16:20:00.000Z",
+      "updatedAt": "2026-11-20T09:10:00.000Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "_id": "audit-1795408551564",
+      "action": "WORKER_UPDATED",
+      "category": "WORKER",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "Worker",
+      "targetId": "AW-2026-007",
+      "details": "Updated worker Nuwan Pradeep Kumara (AW-2026-007) — Status: Deployed, Visible: true, Visa: Approved",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-23T04:35:51.564Z"
+    },
+    {
+      "_id": "audit-1795408538692",
+      "action": "WORKER_UPDATED",
+      "category": "WORKER",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "Worker",
+      "targetId": "AW-2026-007",
+      "details": "Updated worker Nuwan Pradeep Kumara (AW-2026-007) — Status: Available, Visible: true, Visa: Approved",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-23T04:35:38.692Z"
+    },
+    {
+      "_id": "audit-1795407423086",
+      "action": "WORKER_UPDATED",
+      "category": "WORKER",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "Worker",
+      "targetId": "AW-2026-009",
+      "details": "Updated worker Dinesh Karunaratne (AW-2026-009) — Status: Deployed, Visible: true, Visa: Approved",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-23T04:17:03.086Z"
+    },
+    {
+      "_id": "audit-1795407406793",
+      "action": "WORKER_UPDATED",
+      "category": "WORKER",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "Worker",
+      "targetId": "AW-2026-007",
+      "details": "Updated worker Nuwan Pradeep Kumara (AW-2026-007) — Status: Deployed, Visible: true, Visa: Approved",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-23T04:16:46.793Z"
+    },
+    {
+      "_id": "audit-1795407406050",
+      "action": "WORKER_UPDATED",
+      "category": "WORKER",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "Worker",
+      "targetId": "AW-2026-007",
+      "details": "Updated worker Nuwan Pradeep Kumara (AW-2026-007) — Status: Deployed, Visible: false, Visa: Approved",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-23T04:16:46.050Z"
+    },
+    {
+      "_id": "audit-1795407403545",
+      "action": "WORKER_UPDATED",
+      "category": "WORKER",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "Worker",
+      "targetId": "AW-2026-008",
+      "details": "Updated worker Sachini Madushika (AW-2026-008) — Status: Deployed, Visible: false, Visa: Approved",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-23T04:16:43.545Z"
+    },
+    {
+      "_id": "audit-1795407392307",
+      "action": "WORKER_UPDATED",
+      "category": "WORKER",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "Worker",
+      "targetId": "AW-2026-004",
+      "details": "Updated worker Roshan Bandara (AW-2026-004) — Status: Available, Visible: false, Visa: Not Started",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-23T04:16:32.307Z"
+    },
+    {
+      "_id": "audit-1795407368510",
+      "action": "WORKER_UPDATED",
+      "category": "WORKER",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "Worker",
+      "targetId": "AW-2026-008",
+      "details": "Updated worker Sachini Madushika (AW-2026-008) — Status: Deployed, Visible: true, Visa: Approved",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-23T04:16:08.510Z"
+    },
+    {
+      "_id": "audit-1795407334968",
+      "action": "WORKER_UPDATED",
+      "category": "WORKER",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "Worker",
+      "targetId": "AW-2026-007",
+      "details": "Updated worker Nuwan Pradeep Kumara (AW-2026-007) — Status: Deployed, Visible: true, Visa: Approved",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-23T04:15:34.967Z"
+    },
+    {
+      "_id": "audit-1795404284920",
+      "action": "ADMIN_LOGIN_SUCCESS",
+      "category": "AUTH",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "User",
+      "targetId": "user-superadmin-01",
+      "details": "Director General — Apex World (SUPER_ADMIN) signed into Admin CRM.",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-23T03:24:44.920Z"
+    },
+    {
+      "_id": "audit-1795235453171",
+      "action": "ADMIN_LOGIN_SUCCESS",
+      "category": "AUTH",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "User",
+      "targetId": "user-superadmin-01",
+      "details": "Director General — Apex World (SUPER_ADMIN) signed into Admin CRM.",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-21T04:30:53.171Z"
+    },
+    {
+      "_id": "audit-1795235424931",
+      "action": "ADMIN_LOGIN_SUCCESS",
+      "category": "AUTH",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "User",
+      "targetId": "user-superadmin-01",
+      "details": "Director General — Apex World (SUPER_ADMIN) signed into Admin CRM.",
+      "ipAddress": "::1",
+      "createdAt": "2026-11-21T04:30:24.931Z"
+    },
+    {
+      "_id": "audit-001",
+      "action": "SYSTEM_SEED_INITIALIZED",
+      "category": "SETTINGS",
+      "actorId": "user-superadmin-01",
+      "actorName": "Director General — Apex World",
+      "actorEmail": "admin@apexworldagencies.com",
+      "actorRole": "SUPER_ADMIN",
+      "targetType": "SiteSettings",
+      "targetId": "settings-singleton-01",
+      "details": "Initialized Apex World Foreign Employment Agencies CRM with default WhatsApp +94 76 943 3869 and verified talent pool.",
+      "ipAddress": "127.0.0.1",
+      "createdAt": "2026-11-18T08:00:00.000Z"
+    },
+    {
+      "_id": "audit-002",
+      "action": "WORKER_VISIBILITY_VERIFIED",
+      "category": "WORKER",
+      "actorId": "user-staff-02",
+      "actorName": "Nadeesha Perera (Senior Recruitment Officer)",
+      "actorEmail": "staff@apexworldagencies.com",
+      "actorRole": "STAFF",
+      "targetType": "Worker",
+      "targetId": "AW-2026-001",
+      "details": "Approved trade test rating (4.9★) and enabled live public website visibility for Kasun Dissanayake (AW-2026-001).",
+      "ipAddress": "192.168.1.24",
+      "createdAt": "2026-11-19T11:20:00.000Z"
+    }
+  ],
+  "visaInquiries": [
+    {
+      "_id": "visa-001",
+      "inquiryId": "AW-VISA-2026-001",
+      "fullName": "Amal Wickramasinghe",
+      "email": "amal.visa@apexworld.lk",
+      "whatsappNumber": "+94 77 651 2290",
+      "passportNumber": "N9482710",
+      "targetCountry": "Romania (European Union)",
+      "visaCategory": "EU Work Permit & D-Type Visa",
+      "visaStatus": "Submitted to Embassy",
+      "documentsReceived": false,
+      "receivedDocuments": [
+        "Original Sri Lankan Passport (Valid 5+ Years)",
+        "Police Clearance Certificate (MOFA Attested)",
+        "Employer Work Permit Approval (IGI Romania)"
+      ],
+      "missingDocuments": [
+        "Travel Health Insurance Policy (30,000 EUR Coverage)",
+        "Original Birth Certificate English Translation"
+      ],
+      "staffNotes": "Internal remark: Embassy biometric slot confirmed for Dec 02 at New Delhi VFS.",
+      "clientCode": "AW-CL-2026-002",
+      "clientAccessSuspended": false,
+      "assignedOfficer": {
+        "name": "Nadeesha Perera",
+        "whatsapp": "+94 76 943 3869",
+        "email": "careers@apexworldagencies.com"
+      },
+      "trackingTimeline": [
+        {
+          "stage": "Application Registered",
+          "status": "Completed",
+          "updatedAt": "2026-11-15T07:30:15.741Z",
+          "publicNote": "Your profile has been officially registered in the Apex World tracking system.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Documents Handed Over to Office",
+          "status": "Completed",
+          "updatedAt": "2026-11-16T07:30:15.741Z",
+          "publicNote": "Documents Handed Over to Office verified and completed by our Colombo office.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Document Verification & Medical",
+          "status": "Completed",
+          "updatedAt": "2026-11-17T07:30:15.741Z",
+          "publicNote": "Document Verification & Medical verified and completed by our Colombo office.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Submitted to Embassy / Employer",
+          "status": "Completed",
+          "updatedAt": "2026-11-18T07:30:15.741Z",
+          "publicNote": "Submitted to Embassy / Employer verified and completed by our Colombo office.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Visa Processing",
+          "status": "In Progress",
+          "updatedAt": "2026-11-19T07:30:15.741Z",
+          "publicNote": "Visa Processing is currently underway with our processing officers.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Visa Approved",
+          "status": "Pending",
+          "updatedAt": "2026-11-20T07:30:15.741Z",
+          "publicNote": "",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Flight & Departure Ready",
+          "status": "Pending",
+          "updatedAt": "2026-11-21T07:30:15.741Z",
+          "publicNote": "",
+          "updatedBy": "Nadeesha Perera"
+        }
+      ],
+      "createdAt": "2026-11-10T09:00:00.000Z",
+      "updatedAt": "2026-11-20T14:30:00.000Z"
+    },
+    {
+      "_id": "visa-002",
+      "inquiryId": "AW-VISA-2026-002",
+      "fullName": "Hasini Fernando",
+      "email": "hasini.f@gmail.com",
+      "whatsappNumber": "+94 71 840 3319",
+      "passportNumber": "N8123409",
+      "targetCountry": "Japan",
+      "visaCategory": "SSW Specified Skilled Worker Visa",
+      "visaStatus": "In Progress",
+      "documentsReceived": true,
+      "receivedDocuments": [
+        "Valid Passport",
+        "JLPT N4 Certificate",
+        "SSW Caregiver Prometric Pass",
+        "COE (Certificate of Eligibility) Original"
+      ],
+      "missingDocuments": [],
+      "staffNotes": "Internal remark: Waiting for Embassy of Japan Colombo visa sticker collection.",
+      "clientCode": "",
+      "clientAccessSuspended": false,
+      "assignedOfficer": {
+        "name": "Director General — Apex World",
+        "whatsapp": "+94 76 943 3869",
+        "email": "careers@apexworldagencies.com"
+      },
+      "trackingTimeline": [
+        {
+          "stage": "Application Registered",
+          "status": "Completed",
+          "updatedAt": "2026-11-15T07:30:15.741Z",
+          "publicNote": "Your profile has been officially registered in the Apex World tracking system.",
+          "updatedBy": "Director General — Apex World"
+        },
+        {
+          "stage": "Documents Handed Over to Office",
+          "status": "Completed",
+          "updatedAt": "2026-11-16T07:30:15.741Z",
+          "publicNote": "Documents Handed Over to Office verified and completed by our Colombo office.",
+          "updatedBy": "Director General — Apex World"
+        },
+        {
+          "stage": "Document Verification & Medical",
+          "status": "Completed",
+          "updatedAt": "2026-11-17T07:30:15.741Z",
+          "publicNote": "Document Verification & Medical verified and completed by our Colombo office.",
+          "updatedBy": "Director General — Apex World"
+        },
+        {
+          "stage": "Submitted to Embassy / Employer",
+          "status": "Completed",
+          "updatedAt": "2026-11-18T07:30:15.741Z",
+          "publicNote": "Submitted to Embassy / Employer verified and completed by our Colombo office.",
+          "updatedBy": "Director General — Apex World"
+        },
+        {
+          "stage": "Visa Processing",
+          "status": "Completed",
+          "updatedAt": "2026-11-19T07:30:15.741Z",
+          "publicNote": "Visa Processing verified and completed by our Colombo office.",
+          "updatedBy": "Director General — Apex World"
+        },
+        {
+          "stage": "Visa Approved",
+          "status": "In Progress",
+          "updatedAt": "2026-11-20T07:30:15.741Z",
+          "publicNote": "Visa Approved is currently underway with our processing officers.",
+          "updatedBy": "Director General — Apex World"
+        },
+        {
+          "stage": "Flight & Departure Ready",
+          "status": "Pending",
+          "updatedAt": "2026-11-21T07:30:15.741Z",
+          "publicNote": "",
+          "updatedBy": "Director General — Apex World"
+        }
+      ],
+      "createdAt": "2026-11-12T10:15:00.000Z",
+      "updatedAt": "2026-11-20T16:00:00.000Z"
+    },
+    {
+      "_id": "visa-003",
+      "inquiryId": "AW-VISA-2026-003",
+      "fullName": "Ruwan Kumara Jayasinghe",
+      "email": "ruwan.j@outlook.com",
+      "whatsappNumber": "+94 76 410 7721",
+      "passportNumber": "N7751203",
+      "targetCountry": "United Arab Emirates",
+      "visaCategory": "2-Year Employment Residence Visa",
+      "visaStatus": "Approved",
+      "documentsReceived": true,
+      "receivedDocuments": [
+        "Valid Passport",
+        "UAE Entry Permit (e-Visa)",
+        "GAMCA Medical Fit Certificate",
+        "SLBFE Insurance & Registration"
+      ],
+      "missingDocuments": [],
+      "staffNotes": "Internal remark: Flight booked on Emirates EK651.",
+      "clientCode": "",
+      "clientAccessSuspended": false,
+      "assignedOfficer": {
+        "name": "Nadeesha Perera",
+        "whatsapp": "+94 76 943 3869",
+        "email": "careers@apexworldagencies.com"
+      },
+      "trackingTimeline": [
+        {
+          "stage": "Application Registered",
+          "status": "Completed",
+          "updatedAt": "2026-11-15T07:30:15.742Z",
+          "publicNote": "Your profile has been officially registered in the Apex World tracking system.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Documents Handed Over to Office",
+          "status": "Completed",
+          "updatedAt": "2026-11-16T07:30:15.742Z",
+          "publicNote": "Documents Handed Over to Office verified and completed by our Colombo office.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Document Verification & Medical",
+          "status": "Completed",
+          "updatedAt": "2026-11-17T07:30:15.742Z",
+          "publicNote": "Document Verification & Medical verified and completed by our Colombo office.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Submitted to Embassy / Employer",
+          "status": "Completed",
+          "updatedAt": "2026-11-18T07:30:15.742Z",
+          "publicNote": "Submitted to Embassy / Employer verified and completed by our Colombo office.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Visa Processing",
+          "status": "Completed",
+          "updatedAt": "2026-11-19T07:30:15.742Z",
+          "publicNote": "Visa Processing verified and completed by our Colombo office.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Visa Approved",
+          "status": "Completed",
+          "updatedAt": "2026-11-20T07:30:15.742Z",
+          "publicNote": "Visa Approved verified and completed by our Colombo office.",
+          "updatedBy": "Nadeesha Perera"
+        },
+        {
+          "stage": "Flight & Departure Ready",
+          "status": "In Progress",
+          "updatedAt": "2026-11-21T07:30:15.742Z",
+          "publicNote": "Flight & Departure Ready is currently underway with our processing officers.",
+          "updatedBy": "Nadeesha Perera"
+        }
+      ],
+      "createdAt": "2026-11-04T08:30:00.000Z",
+      "updatedAt": "2026-11-21T08:00:00.000Z"
+    }
+  ],
+  "socialAnalytics": {
+    "channels": [
+      {
+        "id": "fb-apex",
+        "platform": "Facebook",
+        "handle": "@ApexWorldAgenciesSL",
+        "followers": 48200,
+        "monthlyReach": 184500,
+        "engagementRate": 4.8,
+        "leadsGenerated": 412,
+        "growthPercent": 14.2,
+        "connected": false,
+        "lastSynced": "2026-11-23T03:15:42.491Z"
+      },
+      {
+        "id": "tt-apex",
+        "platform": "TikTok",
+        "handle": "@apexworld.careers",
+        "followers": 31600,
+        "monthlyReach": 246000,
+        "engagementRate": 7.4,
+        "leadsGenerated": 358,
+        "growthPercent": 22.8,
+        "connected": false,
+        "lastSynced": "2026-11-23T03:15:42.491Z"
+      },
+      {
+        "id": "ig-apex",
+        "platform": "Instagram",
+        "handle": "@apexworld.sl",
+        "followers": 19400,
+        "monthlyReach": 78200,
+        "engagementRate": 3.9,
+        "leadsGenerated": 146,
+        "growthPercent": 9.5,
+        "connected": false,
+        "lastSynced": "2026-11-23T03:15:42.491Z"
+      },
+      {
+        "id": "li-apex",
+        "platform": "LinkedIn",
+        "handle": "Apex World Foreign Employment",
+        "followers": 11200,
+        "monthlyReach": 41800,
+        "engagementRate": 5.2,
+        "leadsGenerated": 129,
+        "growthPercent": 11.4,
+        "connected": false,
+        "lastSynced": "2026-11-23T03:15:42.491Z"
+      },
+      {
+        "id": "yt-apex",
+        "platform": "YouTube",
+        "handle": "Apex World Global Careers",
+        "followers": 8950,
+        "monthlyReach": 34200,
+        "engagementRate": 6.1,
+        "leadsGenerated": 84,
+        "growthPercent": 16,
+        "connected": false,
+        "lastSynced": "2026-11-23T03:15:42.491Z"
+      }
+    ],
+    "campaigns": [
+      {
+        "id": "CMP-2026-01",
+        "name": "UAE HVAC & Chiller Technicians Drive",
+        "platform": "Facebook",
+        "targetCountry": "UAE",
+        "status": "Active",
+        "spendLkr": 85000,
+        "reach": 94200,
+        "clicks": 3840,
+        "applications": 214
+      },
+      {
+        "id": "CMP-2026-02",
+        "name": "Romania 6G Welders Trade-Test Reel",
+        "platform": "TikTok",
+        "targetCountry": "Romania (EU)",
+        "status": "Active",
+        "spendLkr": 62000,
+        "reach": 168000,
+        "clicks": 5120,
+        "applications": 276
+      },
+      {
+        "id": "CMP-2026-03",
+        "name": "Japan SSW Caregiver Info Session",
+        "platform": "YouTube",
+        "targetCountry": "Japan",
+        "status": "Active",
+        "spendLkr": 40000,
+        "reach": 28400,
+        "clicks": 1420,
+        "applications": 84
+      },
+      {
+        "id": "CMP-2026-04",
+        "name": "GCC Corporate Employer Partnership",
+        "platform": "LinkedIn",
+        "targetCountry": "Qatar & KSA",
+        "status": "Active",
+        "spendLkr": 75000,
+        "reach": 31500,
+        "clicks": 980,
+        "applications": 62
+      },
+      {
+        "id": "CMP-2026-05",
+        "name": "5-Star Resort Chefs Doha Hiring",
+        "platform": "Instagram",
+        "targetCountry": "Qatar",
+        "status": "Completed",
+        "spendLkr": 48000,
+        "reach": 52100,
+        "clicks": 2150,
+        "applications": 118
+      }
+    ],
+    "dailyTrend": [
+      {
+        "date": "Day 1",
+        "reach": 14200,
+        "engagement": 890,
+        "leads": 28
+      },
+      {
+        "date": "Day 5",
+        "reach": 16800,
+        "engagement": 1040,
+        "leads": 34
+      },
+      {
+        "date": "Day 10",
+        "reach": 19400,
+        "engagement": 1290,
+        "leads": 41
+      },
+      {
+        "date": "Day 15",
+        "reach": 22100,
+        "engagement": 1520,
+        "leads": 48
+      },
+      {
+        "date": "Day 20",
+        "reach": 25600,
+        "engagement": 1780,
+        "leads": 56
+      },
+      {
+        "date": "Day 25",
+        "reach": 28900,
+        "engagement": 2010,
+        "leads": 64
+      },
+      {
+        "date": "Day 30",
+        "reach": 31400,
+        "engagement": 2240,
+        "leads": 71
+      }
+    ]
+  }
+}
