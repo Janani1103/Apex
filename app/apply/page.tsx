@@ -17,6 +17,7 @@ import {
 import { useRealtimeData } from '@/components/RealtimeProvider';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { validateSriLankanPhone } from '@/lib/phoneValidation';
+import TurnstileWidget from '@/components/TurnstileWidget';
 
 function ApplyFormContent() {
   const searchParams = useSearchParams();
@@ -49,6 +50,7 @@ function ApplyFormContent() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [submittedResult, setSubmittedResult] = useState<any | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState('');
 
   useEffect(() => {
     const jId = searchParams.get('jobId') || '';
@@ -73,6 +75,7 @@ function ApplyFormContent() {
     try {
       const fd = new FormData();
       fd.append('file', file);
+      fd.append('purpose', type === 'photo' ? 'public-photo' : 'private-doc');
       const res = await fetch('/api/upload', { method: 'POST', body: fd });
       const json = await res.json();
       if (!res.ok) {
@@ -131,7 +134,7 @@ function ApplyFormContent() {
       const res = await fetch('/api/public/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, turnstileToken }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -501,6 +504,8 @@ function ApplyFormContent() {
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-apex-cobalt"
             />
           </div>
+
+          <TurnstileWidget onVerify={setTurnstileToken} />
 
           <button
             type="submit"

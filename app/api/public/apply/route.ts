@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getClientIp } from '@/lib/auth';
-import { checkRateLimit, isHoneypotTriggered } from '@/lib/rateLimit';
+import { checkDistributedRateLimit, isHoneypotTriggered } from '@/lib/rateLimit';
+import { verifyTurnstileToken } from '@/lib/turnstile';
 import { stripMongoOperators } from '@/lib/sanitize';
 import { PublicApplicationSchema } from '@/lib/validations';
 import { createPublicApplication, getSiteSettingsData } from '@/lib/dataService';
@@ -15,7 +16,7 @@ import { broadcastRealtimeUpdate } from '@/lib/realtime';
 export async function POST(req: NextRequest) {
   try {
     const ip = getClientIp(req);
-    const rate = checkRateLimit(`apply:${ip}`, 10, 15 * 60 * 1000);
+    const rate = await checkDistributedRateLimit(`apply:${ip}`, 10, 15 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         {
@@ -30,6 +31,14 @@ export async function POST(req: NextRequest) {
     const rawBody = await req.json();
     if (isHoneypotTriggered(rawBody)) {
       return NextResponse.json({ success: true, spamFiltered: true });
+    }
+
+    const turnstileCheck = await verifyTurnstileToken(rawBody?.turnstileToken, ip);
+    if (!turnstileCheck.success) {
+      return NextResponse.json(
+        { error: turnstileCheck.error || 'Security verification failed.' },
+        { status: 400 }
+      );
     }
 
     const sanitizedBody = stripMongoOperators(rawBody);

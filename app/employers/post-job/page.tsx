@@ -12,6 +12,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { validateContactPhone } from '@/lib/phoneValidation';
+import TurnstileWidget from '@/components/TurnstileWidget';
 
 export default function EmployerPostJobPage() {
   const [form, setForm] = useState({
@@ -38,6 +39,7 @@ export default function EmployerPostJobPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<any | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState('');
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -71,7 +73,7 @@ export default function EmployerPostJobPage() {
       const res = await fetch('/api/public/post-job', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, turnstileToken }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -398,6 +400,8 @@ export default function EmployerPostJobPage() {
                 </div>
               </div>
             </div>
+
+            <TurnstileWidget onVerify={setTurnstileToken} />
 
             <div className="flex items-center justify-between pt-2">
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">

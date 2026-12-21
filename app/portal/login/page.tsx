@@ -11,11 +11,13 @@ import {
   AlertCircle,
   ArrowLeft,
 } from 'lucide-react';
+import TurnstileWidget from '@/components/TurnstileWidget';
 
 export default function ClientPortalLoginPage() {
   const router = useRouter();
   const [identifier, setIdentifier] = useState('AW-CL-2026-001');
   const [password, setPassword] = useState('ClientPass@2026!');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -28,7 +30,7 @@ export default function ClientPortalLoginPage() {
       const res = await fetch('/api/portal/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ identifier, password }),
+        body: JSON.stringify({ identifier, password, turnstileToken }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -121,6 +123,8 @@ export default function ClientPortalLoginPage() {
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-950"
               />
             </div>
+
+            <TurnstileWidget onVerify={setTurnstileToken} />
 
             <button
               type="submit"

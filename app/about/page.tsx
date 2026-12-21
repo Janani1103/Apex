@@ -60,69 +60,51 @@ const IMPACT_STATS = [
 
 const FOUNDERS = [
   {
-    name: 'Jayapamthi',
-    role: 'Chief Executive Officer & Managing Director',
-    badge: 'Executive Leadership • Strategy & Governance',
-    verifiedTag: 'SLBFE Authorized Principal',
-    image: '/images/team/ceo-jayapamthi.jpg',
+    name: 'Mr. Kasthuri Anuradhanayaka',
+    role: 'Attorney-at-Law | Consultant & Secretary',
+    badge: 'Legal Counsel • Governance & Public Policy',
+    verifiedTag: '28+ Years Legal & Executive Experience',
+    image: '/images/kasthuri-anuradhanayaka.jpg',
     quote:
-      'Every Sri Lankan professional deserves a safe, transparent, and dignified pathway to a global career—backed by verified contracts and zero ambiguity.',
-    bio: 'With over 15 years spearheading international workforce mobilization across the Middle East, Europe, and Japan, Jayapamthi leads Apex World Foreign Employment Agencies with an unwavering commitment to ethical recruitment, government compliance, and long-term employer trust.',
+      'Strong legal governance, ethical contracts, and institutional integrity are the foundation of every successful overseas employment journey.',
+    bio: 'With 28 years of experience as an Attorney-at-Law, Mr. Kasthuri Anuradhanayaka serves as Consultant and Secretary at Apex World Foreign Employment Agencies. He brings distinguished national leadership as Former Chairman of the Regional Development Bank (Government Development Bank in Sri Lanka), Former Chairman of the Paddy Marketing Board Sri Lanka, Former CEO of the Sri Lanka Institute of Local Governance, and Former Director of Samurdhi (Sri Lanka Government Poverty Alleviation and Social Welfare Programme).',
     highlights: [
-      'Architect of Apex’s zero-hidden-fee & transparent contract standard',
-      'Direct diplomatic & corporate partnerships across 16+ destination nations',
-      'Oversees SLBFE regulatory compliance & candidate welfare charters',
-    ],
-  },
-  {
-    name: 'Gawrawa',
-    role: 'Co-Founder & Director of Global Operations',
-    badge: 'Co-Founder • Mobility & Trade Testing',
-    verifiedTag: 'Global Operations Lead',
-    image: '/images/team/cofounder-gawrawa.jpg',
-    quote:
-      'Precision screening and real-time visibility transform overseas hiring—giving employers ready-to-deploy talent and families complete peace of mind.',
-    bio: 'Co-Founding Apex with a vision to modernize Sri Lankan manpower exports, Gawrawa directs end-to-end candidate trade testing, embassy visa pipelines, and our real-time digital tracking platform connecting Colombo headquarters with international HR desks.',
-    highlights: [
-      'Leads technical trade-testing centers for HVAC, Welding, Hospitality & Care',
-      'Built Apex’s real-time CRM & Client Live Tracking Portal architecture',
-      'Manages rapid 48-hour mobilization & departure logistics from CMB',
+      '28 years of experience as a Lawyer & Attorney-at-Law',
+      'Former Chairman of Regional Development Bank & Paddy Marketing Board Sri Lanka',
+      'Former CEO of Sri Lanka Institute of Local Governance & Former Director Samurdhi',
+      'Chairman of Our Movement of Lanka (non-profit with over 10,000 farmers)',
+      'Former Leader of Opposition (North Central Province Council & Municipal Council Anuradhapura)',
     ],
   },
 ];
 
 const DEPARTMENT_LEADS = [
   {
-    name: 'Dinesh Wickramasinghe',
-    initials: 'DW',
-    title: 'Head of SLBFE & Visa Compliance',
-    department: 'Regulatory & Embassy Desk',
-    experience: '11+ Years Experience',
-    focus: 'Final Exit Approvals, Contract Attestation & Embassy Stamping',
+    name: 'Thevin Tennakoon',
+    initials: 'TT',
+    title: 'Director',
+    department: 'Apex World Foreign Employment',
+    image: '/images/team/thevin-tennakoon.jpg',
+    experience: 'Executive Leadership',
+    focus: 'Strategic Operations, International Partnerships & Talent Mobilization',
   },
   {
-    name: 'Nadeesha Perera',
-    initials: 'NP',
-    title: 'Director of Trade Testing & Skills',
-    department: 'Technical Assessment',
-    experience: '9+ Years Experience',
-    focus: '6G Welding, HVAC, NVQ Verification & Japan SSW Language Prep',
+    name: 'Jayampathy Hakmana',
+    initials: 'JH',
+    title: 'Director',
+    department: 'Apex World Foreign Employment',
+    image: '/images/team/jayampathy-hakmana.jpg',
+    experience: 'Executive Leadership',
+    focus: 'Global Employer Relations, Workforce Deployment & Quality Assurance',
   },
   {
-    name: 'Ruwan Senanayake',
-    initials: 'RS',
-    title: 'Middle East Employer Relations',
-    department: 'GCC Corporate Accounts',
-    experience: '12+ Years Experience',
-    focus: 'UAE, Qatar, Saudi Arabia & Kuwait Bulk Workforce Demands',
-  },
-  {
-    name: 'Kasuni Jayawardena',
-    initials: 'KJ',
-    title: 'Europe & Japan Mobility Lead',
-    department: 'EU & East Asia Desk',
-    experience: '8+ Years Experience',
-    focus: 'Romania, Poland, Croatia Work Permits & Caregiver Mobilization',
+    name: 'Gawrawa Anuradhanayake',
+    initials: 'GA',
+    title: 'Licensee',
+    department: 'Apex World Foreign Employment',
+    image: '/images/team/gawrawa-anuradhanayake.jpg',
+    experience: 'SLBFE Licensee',
+    focus: 'SLBFE Regulatory Compliance, Licensing & Ethical Recruitment Governance',
   },
 ];
 
@@ -413,7 +395,7 @@ export default function AboutPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className={`grid grid-cols-1 ${FOUNDERS.length > 1 ? 'lg:grid-cols-2' : 'max-w-5xl mx-auto'} gap-8`}>
             {FOUNDERS.map((person, idx) => (
               <motion.article
                 key={person.name}
@@ -429,7 +411,7 @@ export default function AboutPage() {
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12 flex-1">
                   {/* Portrait Column */}
-                  <div className="sm:col-span-5 relative min-h-[290px] sm:min-h-full bg-slate-100 overflow-hidden">
+                  <div className="sm:col-span-5 relative min-h-[320px] sm:min-h-[420px] bg-slate-100 overflow-hidden">
                     <img
                       src={person.image}
                       alt={`${person.name} — ${person.role}`}
@@ -439,7 +421,7 @@ export default function AboutPage() {
                   </div>
 
                   {/* Bio Column */}
-                  <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                  <div className="sm:col-span-7 p-7 sm:p-9 flex flex-col justify-between space-y-5">
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-apex-cobalt text-[11px] font-semibold">
@@ -511,7 +493,7 @@ export default function AboutPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {DEPARTMENT_LEADS.map((member, idx) => (
                 <motion.div
                   key={member.name}
@@ -525,12 +507,17 @@ export default function AboutPage() {
                   }}
                   className="rounded-2xl bg-white border border-slate-200/90 hover:border-apex-cobalt/50 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-apex-navy via-apex-cobalt to-apex-blue text-white font-bold text-sm flex items-center justify-center shadow-sm">
-                        {member.initials}
-                      </div>
-                      <span className="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-apex-cobalt text-[11px] font-semibold">
+                  <div className="space-y-4">
+                    <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                      <img
+                        src={member.image}
+                        alt={`${member.name} — ${member.title}`}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-apex-cobalt text-xs font-semibold">
                         {member.department}
                       </span>
                     </div>

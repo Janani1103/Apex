@@ -208,12 +208,13 @@ export default function Footer() {
 
   return (
     <footer className="bg-apex-navy text-white border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          {/* Col 1: Brand & Official Name */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Main Footer Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+          {/* Column 1: Company Info */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-lg bg-white p-1.5 flex items-center justify-center shrink-0">
                 <img
                   src="/logo.jpg"
                   alt="Apex Agencies Logo"
@@ -221,109 +222,96 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <div className="font-serif font-bold text-lg tracking-wider text-white">
+                <div className="font-serif font-bold text-base tracking-wide text-white">
                   {settings?.brandShortName || 'APEX AGENCIES'}
                 </div>
-                <div className="text-xs text-apex-blue font-medium">
+                <div className="text-[11px] text-apex-blue font-medium leading-tight">
                   {settings?.companyName ||
                     'Apex World Foreign Employment Agencies (Pvt) Ltd'}
                 </div>
               </div>
             </div>
 
-            <p className="text-sm text-slate-300 leading-relaxed max-w-md">
-              Premier Sri Lanka Bureau of Foreign Employment (SLBFE) compliant international recruitment & talent deployment platform connecting trade-tested Sri Lankan professionals with global enterprises across the Middle East, Europe, and East Asia.
+            <p className="text-xs text-slate-300 leading-relaxed">
+              SLBFE-licensed international recruitment agency connecting trade-tested Sri Lankan professionals with verified employers across the Middle East, Europe, and East Asia.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-apex-blue font-medium">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-[11px] text-apex-blue font-medium">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span>
-                {settings?.slbfeLicenseNumber ||
-                  'SLBFE Lic. #3831 • Govt. Approved Recruitment Agency'}
+                {settings?.slbfeLicenseNumber || 'SLBFE Lic. #3831'}
               </span>
             </div>
           </div>
 
-          {/* Col 2: Job Seekers Portal */}
-          <div className="lg:col-span-2 space-y-3">
+          {/* Column 2: Job Seekers */}
+          <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-widest text-apex-blue">
-              For Job Seekers
+              Job Seekers
             </h4>
-            <ul className="space-y-2.5 text-sm text-slate-300">
-              <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  About Us & Leadership
-                </Link>
-              </li>
+            <ul className="space-y-2 text-xs text-slate-300">
               <li>
                 <Link href="/jobs" className="hover:text-white transition-colors">
-                  Live Overseas Job Board
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/placed-candidates"
-                  className="hover:text-white transition-colors"
-                >
-                  Placed Candidates & Stories
+                  Browse Overseas Jobs
                 </Link>
               </li>
               <li>
                 <Link href="/apply" className="hover:text-white transition-colors">
-                  Online Application & CV Upload
+                  Apply Online
+                </Link>
+              </li>
+              <li>
+                <Link href="/placed-candidates" className="hover:text-white transition-colors">
+                  Success Stories
                 </Link>
               </li>
               <li>
                 <Link href="/help" className="hover:text-white transition-colors">
-                  Visa Checklist & Status Help
+                  Visa & Application Help
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About Us
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Foreign Employers Portal */}
-          <div className="lg:col-span-2 space-y-3">
+          {/* Column 3: Employers */}
+          <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-widest text-apex-blue">
-              For Employers
+              Employers
             </h4>
-            <ul className="space-y-2.5 text-sm text-slate-300">
+            <ul className="space-y-2 text-xs text-slate-300">
               <li>
                 <Link href="/employers" className="hover:text-white transition-colors">
-                  Verified Talent Pool
+                  Browse Talent Pool
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/employers/post-job"
-                  className="hover:text-white transition-colors"
-                >
-                  Submit Manpower Demand
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin" className="hover:text-white transition-colors inline-flex items-center gap-1">
-                  <Lock className="w-3.5 h-3.5 text-apex-blue" />
-                  <span>Officer Admin CRM</span>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  Partner With Us
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Direct Contact Details (Dynamically synced from SiteSettings) */}
-          <div className="lg:col-span-3 space-y-3">
+          {/* Column 4: Contact */}
+          <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-widest text-apex-blue">
-              Corporate Headquarters
+              Contact Us
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-300">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-apex-blue shrink-0 mt-0.5" />
-                <span>
+              <li className="flex items-start gap-2">
+                <MapPin className="w-3.5 h-3.5 text-apex-blue shrink-0 mt-0.5" />
+                <span className="leading-relaxed">
                   {settings?.officeAddress ||
                     'No. 412, Galle Road, Colombo 03, Sri Lanka'}
                 </span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
+              <li className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <a
                   href={buildWhatsAppLink(
                     whatsappNumber,
@@ -331,17 +319,17 @@ export default function Footer() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white font-semibold hover:text-apex-blue transition-colors"
+                  className="text-white font-medium hover:text-apex-blue transition-colors"
                 >
-                  {whatsappNumber} (WhatsApp / Hotline)
+                  {whatsappNumber}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-apex-blue shrink-0" />
+              <li className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-apex-blue shrink-0" />
                 <span>{settings?.officeEmail || 'careers@apexworldagencies.com'}</span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-slate-400 shrink-0" />
+              <li className="flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>
                   {settings?.workingHours || 'Mon – Sat: 8:30 AM – 5:30 PM'}
                 </span>
@@ -350,40 +338,33 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Compact Dual-Direction Country Flags Corridor */}
-        <div className="relative py-5 border-b border-white/10 overflow-hidden space-y-2 select-none">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 bg-gradient-to-r from-apex-navy to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 bg-gradient-to-l from-apex-navy to-transparent z-10" />
-
-          {/* Row 1: Scrolling Left */}
-          <div className="animate-marquee-left">
-            {[...FLAG_ROW_LEFT, ...FLAG_ROW_LEFT, ...FLAG_ROW_LEFT, ...FLAG_ROW_LEFT].map((item, idx) => (
-              <span
-                key={`left-${item.code}-${idx}`}
-                className="mr-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-medium text-slate-300 shrink-0"
-              >
-                <CountryFlagSvg code={item.code} />
-                <span>{item.name}</span>
-              </span>
-            ))}
+        {/* Destination Corridor */}
+        <div className="py-6 border-b border-white/10">
+          <div className="flex items-center gap-2 mb-3">
+            <Globe2 className="w-4 h-4 text-apex-blue" />
+            <span className="text-xs font-bold uppercase tracking-widest text-apex-blue">
+              We Deploy To
+            </span>
           </div>
-
-          {/* Row 2: Scrolling Right */}
-          <div className="animate-marquee-right">
-            {[...FLAG_ROW_RIGHT, ...FLAG_ROW_RIGHT, ...FLAG_ROW_RIGHT, ...FLAG_ROW_RIGHT].map((item, idx) => (
-              <span
-                key={`right-${item.code}-${idx}`}
-                className="mr-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-medium text-slate-300 shrink-0"
-              >
-                <CountryFlagSvg code={item.code} />
-                <span>{item.name}</span>
-              </span>
-            ))}
+          <div className="relative overflow-hidden">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-apex-navy to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-apex-navy to-transparent z-10" />
+            <div className="animate-marquee-left">
+              {[...FLAG_ROW_LEFT, ...FLAG_ROW_LEFT, ...FLAG_ROW_LEFT, ...FLAG_ROW_LEFT].map((item, idx) => (
+                <span
+                  key={`left-${item.code}-${idx}`}
+                  className="mr-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-medium text-slate-300 shrink-0"
+                >
+                  <CountryFlagSvg code={item.code} />
+                  <span>{item.name}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Bottom Copyright & Destinations */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        {/* Bottom Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>
             © {new Date().getFullYear()}{' '}
             <strong className="text-white">
@@ -393,16 +374,12 @@ export default function Footer() {
             . All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5 text-slate-300">
-              <Globe2 className="w-3.5 h-3.5 text-apex-blue" />
-              UAE • Qatar • Romania • Japan • Saudi Arabia • Kuwait • Europe
-            </span>
             <Link
               href="/admin/login"
-              className="text-apex-blue hover:underline inline-flex items-center gap-1"
+              className="text-apex-blue hover:text-white transition-colors inline-flex items-center gap-1"
             >
+              <Lock className="w-3 h-3" />
               <span>Staff Login</span>
-              <ArrowUpRight className="w-3 h-3" />
             </Link>
           </div>
         </div>

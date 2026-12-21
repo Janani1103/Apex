@@ -6,7 +6,8 @@ import {
   signClientJwt,
   setClientAuthCookie,
 } from '@/lib/auth';
-import { checkRateLimit } from '@/lib/rateLimit';
+import { checkDistributedRateLimit, clearRateLimitKey } from '@/lib/rateLimit';
+import { verifyTurnstileToken } from '@/lib/turnstile';
 import { stripMongoOperators } from '@/lib/sanitize';
 import { findClientUserByIdentifier } from '@/lib/dataService';
 
@@ -18,7 +19,28 @@ const PortalLoginSchema = z.object({
 export async function POST(req: NextRequest) {
   try {
     const ip = getClientIp(req);
-    const rate = checkRateLimit(`portal-login:${ip}`, 5, 15 * 60 * 1000);
+    const rawBody = await req.json();
+
+    const turnstileCheck = await verifyTurnstileToken(rawBody?.turnstileToken, ip);
+    if (!turnstileCheck.success) {
+      return NextResponse.json(
+        { error: turnstileCheck.error || 'Security verification failed.' },
+        { status: 400 }
+      );
+    }
+
+    const cleaned = stripMongoOperators(rawBody);
+    const parsed = PortalLoginSchema.safeParse(cleaned);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || 'Invalid login format.' },
+        { status: 400 }
+      );
+    }
+
+    const idKey = parsed.data.identifier.trim().toLowerCase();
+    const rateKey = `portal-login:${ip}:${idKey}`;
+    const rate = await checkDistributedRateLimit(rateKey, 5, 15 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         {
@@ -30,16 +52,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const rawBody = await req.json();
-    const cleaned = stripMongoOperators(rawBody);
-    const parsed = PortalLoginSchema.safeParse(cleaned);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || 'Invalid login format.' },
-        { status: 400 }
-      );
-    }
-
     const user = await findClientUserByIdentifier(parsed.data.identifier);
     if (!user) {
       return NextResponse.json(
@@ -48,7 +60,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!user.isActive) {
+    if (user.isActive === false) {
       return NextResponse.json(
         {
           error:
@@ -68,6 +80,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    await clearRateLimitKey(rateKey);
+
     const jwt = await signClientJwt({
       userId: String(user._id),
       name: user.name,
@@ -76,6 +90,7 @@ export async function POST(req: NextRequest) {
       linkedRecordType: user.linkedRecordType as 'Worker' | 'VisaInquiry',
       linkedRecordId: String(user.linkedRecordId || ''),
       role: 'CLIENT',
+      tokenVersion: typeof user.tokenVersion === 'number' ? user.tokenVersion : 0,
     });
 
     await setClientAuthCookie(jwt);

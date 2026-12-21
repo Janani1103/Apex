@@ -135,7 +135,7 @@ export default function UnifiedTalentBlueprint() {
               {
                 icon: PlaneTakeoff,
                 num: '04',
-                title: 'Direct Flight Dispatch',
+                title: 'Rapid Career Deployment',
                 desc: 'Rapid mobilization within 14–30 days of visa issuance with airport reception.',
               },
             ].map((item, idx) => {

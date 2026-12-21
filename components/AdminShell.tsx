@@ -16,6 +16,10 @@ import {
   Radio,
   FileCheck2,
   Share2,
+  Menu,
+  X,
+  KeyRound,
+  UserCog,
 } from 'lucide-react';
 import { useRealtimeData } from './RealtimeProvider';
 
@@ -72,6 +76,7 @@ export default function AdminShell({
   );
   const [loading, setLoading] = useState(!cachedAdminOverview);
   const [toast, setToast] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const notify = useCallback((msg: string) => {
     setToast(msg);
@@ -200,6 +205,20 @@ export default function AdminShell({
       label: 'Security Audit Trail',
       icon: ShieldAlert,
     },
+    ...(adminData.session.role === 'SUPER_ADMIN'
+      ? [
+          {
+            href: '/admin/users',
+            label: 'Users & Session Control',
+            icon: UserCog,
+          },
+        ]
+      : []),
+    {
+      href: '/admin/settings/security',
+      label: '2FA & Account Security',
+      icon: KeyRound,
+    },
     {
       href: '/admin/settings',
       label: 'Dynamic Site Settings',
@@ -209,10 +228,43 @@ export default function AdminShell({
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col lg:flex-row">
-      {/* Left Enterprise Sidebar */}
-      <aside className="lg:w-72 bg-apex-navy text-white flex flex-col justify-between shrink-0 border-r border-white/10">
+      {/* Mobile Top Bar for iOS & Android Officers */}
+      <div className="lg:hidden bg-apex-navy text-white px-4 py-3 flex items-center justify-between border-b border-white/10 sticky top-0 z-40">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center shrink-0">
+            <img
+              src="/logo.jpg"
+              alt="Apex Logo"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <div className="min-w-0">
+            <div className="font-serif font-bold text-sm tracking-wider text-white truncate">
+              APEX WORLD CRM
+            </div>
+            <div className="text-[11px] text-apex-blue truncate">
+              {adminData.session.name}
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((v) => !v)}
+          aria-label="Toggle CRM Menu"
+          className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      {/* Left Enterprise Sidebar (Collapsible on Mobile, Permanent on Desktop) */}
+      <aside
+        className={`${
+          mobileMenuOpen ? 'flex' : 'hidden'
+        } lg:flex lg:w-72 bg-apex-navy text-white flex-col justify-between shrink-0 border-r border-white/10`}
+      >
         <div>
-          <div className="p-5 border-b border-white/10 flex items-center gap-3">
+          <div className="hidden lg:flex p-5 border-b border-white/10 items-center gap-3">
             <div className="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
               <img
                 src="/logo.jpg"
@@ -226,7 +278,7 @@ export default function AdminShell({
               </div>
               <div className="text-[11px] text-apex-blue font-mono flex items-center gap-1">
                 <Radio className="w-3 h-3 text-emerald-400 animate-pulse" />
-                <span>Instant Optimistic Sync</span>
+                <span>Live Sync Active</span>
               </div>
             </div>
           </div>
@@ -266,6 +318,7 @@ export default function AdminShell({
                   key={item.href}
                   href={item.href}
                   prefetch={true}
+                  onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                     active
                       ? 'bg-apex-blue text-apex-navy font-bold shadow-md'
@@ -310,16 +363,16 @@ export default function AdminShell({
             className="flex items-center gap-2 w-full px-3.5 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 text-xs font-semibold transition-all"
           >
             <LogOut className="w-4 h-4" />
-            <span>Sign Out (Clear HttpOnly JWT)</span>
+            <span>Sign Out</span>
           </button>
         </div>
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="bg-white border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 text-xs text-slate-600">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>
+        <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs text-slate-600 min-w-0">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span className="truncate">
               <strong>
                 {adminData.settings?.companyName ||
                   'Apex World Foreign Employment Agencies (Pvt) Ltd'}
@@ -338,7 +391,7 @@ export default function AdminShell({
           )}
         </header>
 
-        <div className="p-6 flex-1 overflow-y-auto">
+        <div className="p-4 sm:p-6 flex-1 overflow-y-auto">
           {children({ adminData, reloadAdmin, mutateAdmin, notify })}
         </div>
       </div>

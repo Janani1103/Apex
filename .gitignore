@@ -13,6 +13,9 @@
 .env*.local
 !.env.example
 
+# Private encrypted/authenticated candidate uploads
+/data/private-uploads/
+
 # Logs & OS files
 *.log
 npm-debug.log*

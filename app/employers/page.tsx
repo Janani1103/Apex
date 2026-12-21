@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useRealtimeData } from '@/components/RealtimeProvider';
 import { validateContactPhone } from '@/lib/phoneValidation';
+import TurnstileWidget from '@/components/TurnstileWidget';
 
 export default function ForeignEmployersTalentPoolPage() {
   const { data } = useRealtimeData();
@@ -48,6 +49,7 @@ export default function ForeignEmployersTalentPoolPage() {
   const [submittingReq, setSubmittingReq] = useState(false);
   const [reqSuccess, setReqSuccess] = useState<any | null>(null);
   const [reqError, setReqError] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
 
   const categories = useMemo(() => {
     const set = new Set<string>(['All']);
@@ -113,6 +115,7 @@ export default function ForeignEmployersTalentPoolPage() {
           workerId: requestWorker.workerId,
           workerName: requestWorker.name || requestWorker.publicDisplayName,
           workerCategory: requestWorker.jobCategory,
+          turnstileToken,
         }),
       });
       const json = await res.json();
@@ -687,6 +690,8 @@ export default function ForeignEmployersTalentPoolPage() {
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
                   />
                 </div>
+
+                <TurnstileWidget onVerify={setTurnstileToken} />
 
                 <button
                   type="submit"

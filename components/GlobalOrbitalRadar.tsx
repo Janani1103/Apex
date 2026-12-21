@@ -248,7 +248,7 @@ export default function GlobalOrbitalRadar() {
                     whileHover={{ scale: 1.08 }}
                     onClick={() => setSelected(dest)}
                     style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-                    className={`-translate-x-1/2 -translate-y-1/2 absolute z-20 px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                    className={`-translate-x-1/2 -translate-y-1/2 absolute z-20 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10.5px] sm:text-xs font-medium transition-all flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                       isActive
                         ? 'bg-apex-blue text-apex-navy font-bold shadow-[0_0_25px_rgba(0,174,239,0.8)] scale-105'
                         : 'bg-[#091E46]/90 text-slate-200 border border-apex-blue/40 hover:border-apex-blue'

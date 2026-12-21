@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getClientIp } from '@/lib/auth';
-import { checkRateLimit, isHoneypotTriggered } from '@/lib/rateLimit';
+import { checkDistributedRateLimit, isHoneypotTriggered } from '@/lib/rateLimit';
+import { verifyTurnstileToken } from '@/lib/turnstile';
 import { stripMongoOperators } from '@/lib/sanitize';
 import { EmployerPostJobSchema } from '@/lib/validations';
 import { createEmployerSubmittedJob, getSiteSettingsData } from '@/lib/dataService';
@@ -11,10 +12,14 @@ import { broadcastRealtimeUpdate } from '@/lib/realtime';
 export async function POST(req: NextRequest) {
   try {
     const ip = getClientIp(req);
-    const rate = checkRateLimit(`post-job:${ip}`, 8, 15 * 60 * 1000);
+    const rate = await checkDistributedRateLimit(`post-job:${ip}`, 10, 15 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: 'Too many submissions. Please try again later.' },
+        {
+          error: `Too many submissions. Please wait ${Math.ceil(
+            rate.retryAfterSeconds / 60
+          )} minutes before trying again.`,
+        },
         { status: 429 }
       );
     }
@@ -22,6 +27,14 @@ export async function POST(req: NextRequest) {
     const rawBody = await req.json();
     if (isHoneypotTriggered(rawBody)) {
       return NextResponse.json({ success: true });
+    }
+
+    const turnstileCheck = await verifyTurnstileToken(rawBody?.turnstileToken, ip);
+    if (!turnstileCheck.success) {
+      return NextResponse.json(
+        { error: turnstileCheck.error || 'Security verification failed.' },
+        { status: 400 }
+      );
     }
 
     const cleaned = stripMongoOperators(rawBody);

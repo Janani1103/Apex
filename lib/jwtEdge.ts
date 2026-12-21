@@ -15,6 +15,7 @@ export interface AdminTokenPayload {
   name: string;
   email: string;
   role: UserRole;
+  tokenVersion?: number;
 }
 
 export interface ClientTokenPayload {
@@ -25,10 +26,18 @@ export interface ClientTokenPayload {
   linkedRecordType: 'Worker' | 'VisaInquiry';
   linkedRecordId: string;
   role: 'CLIENT';
+  tokenVersion?: number;
+}
+
+export interface TwoFactorChallengePayload {
+  userId: string;
+  email: string;
+  purpose: '2fa_challenge';
+  ip: string;
 }
 
 export async function signAdminJwt(payload: AdminTokenPayload): Promise<string> {
-  return new SignJWT({ ...payload })
+  return new SignJWT({ ...payload, tokenVersion: payload.tokenVersion ?? 0 })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setIssuer('apex-world-crm')
@@ -49,6 +58,37 @@ export async function verifyAdminJwt(token: string): Promise<AdminTokenPayload |
       name: String(payload.name),
       email: String(payload.email),
       role: payload.role as UserRole,
+      tokenVersion: typeof payload.tokenVersion === 'number' ? payload.tokenVersion : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function signTwoFactorChallengeJwt(
+  payload: Omit<TwoFactorChallengePayload, 'purpose'>
+): Promise<string> {
+  return new SignJWT({ ...payload, purpose: '2fa_challenge' })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setIssuedAt()
+    .setIssuer('apex-world-crm-2fa')
+    .setExpirationTime('5m')
+    .sign(getJwtSecretKey());
+}
+
+export async function verifyTwoFactorChallengeJwt(
+  token: string
+): Promise<TwoFactorChallengePayload | null> {
+  try {
+    const { payload } = await jwtVerify(token, getJwtSecretKey(), {
+      issuer: 'apex-world-crm-2fa',
+    });
+    if (payload.purpose !== '2fa_challenge') return null;
+    return {
+      userId: String(payload.userId),
+      email: String(payload.email),
+      purpose: '2fa_challenge',
+      ip: String(payload.ip || ''),
     };
   } catch {
     return null;
@@ -56,7 +96,7 @@ export async function verifyAdminJwt(token: string): Promise<AdminTokenPayload |
 }
 
 export async function signClientJwt(payload: ClientTokenPayload): Promise<string> {
-  return new SignJWT({ ...payload })
+  return new SignJWT({ ...payload, tokenVersion: payload.tokenVersion ?? 0 })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setIssuer('apex-world-portal')
@@ -80,6 +120,7 @@ export async function verifyClientJwt(token: string): Promise<ClientTokenPayload
       linkedRecordType: payload.linkedRecordType as 'Worker' | 'VisaInquiry',
       linkedRecordId: String(payload.linkedRecordId),
       role: 'CLIENT',
+      tokenVersion: typeof payload.tokenVersion === 'number' ? payload.tokenVersion : 0,
     };
   } catch {
     return null;

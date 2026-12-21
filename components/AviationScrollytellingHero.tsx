@@ -15,8 +15,62 @@ import {
   Search,
   Users,
   CheckCircle2,
+  Compass,
 } from 'lucide-react';
 import { useRealtimeData } from './RealtimeProvider';
+
+const DESTINATION_CORRIDORS = [
+  {
+    code: 'DXB',
+    city: 'Dubai & Abu Dhabi',
+    country: 'United Arab Emirates',
+    distanceKm: '3,290 km',
+    deploymentTime: '4h 15m Nonstop',
+    mobilization: '14–21 Days',
+    salary: '$1,100 – $1,600 Tax-Free',
+    openSeats: '40+ HVAC & Eng.',
+  },
+  {
+    code: 'OTP',
+    city: 'Bucharest & Constanța',
+    country: 'Romania (EU)',
+    distanceKm: '6,180 km',
+    deploymentTime: '8h 40m Corridor',
+    mobilization: '25–35 Days',
+    salary: '€1,150 – €1,450 Net',
+    openSeats: '40 EU Work Permits',
+  },
+  {
+    code: 'KIX',
+    city: 'Osaka & Nagoya',
+    country: 'Japan',
+    distanceKm: '6,420 km',
+    deploymentTime: '8h 20m Direct',
+    mobilization: '21–30 Days',
+    salary: '¥225,000 – ¥260,000',
+    openSeats: '18 SSW Visas',
+  },
+  {
+    code: 'DOH',
+    city: 'Doha & Lusail',
+    country: 'Qatar',
+    distanceKm: '3,610 km',
+    deploymentTime: '4h 45m Nonstop',
+    mobilization: '14–21 Days',
+    salary: '$1,000 – $1,550 + Perks',
+    openSeats: '30 Resort Chefs',
+  },
+  {
+    code: 'RUH',
+    city: 'Riyadh & Jeddah',
+    country: 'Saudi Arabia',
+    distanceKm: '4,120 km',
+    deploymentTime: '5h 15m Nonstop',
+    mobilization: '14–25 Days',
+    salary: '$950 – $1,400 + OT',
+    openSeats: '50 Airside Roles',
+  },
+];
 
 export default function AviationScrollytellingHero() {
   const router = useRouter();
@@ -26,27 +80,75 @@ export default function AviationScrollytellingHero() {
   const [selectedCountry, setSelectedCountry] = useState('United Arab Emirates');
   const [selectedCategory, setSelectedCategory] = useState('Engineering & Technical');
   const [selectedExperience, setSelectedExperience] = useState('3+ Years Verified');
+  const [activeCorridor, setActiveCorridor] = useState(DESTINATION_CORRIDORS[0]);
 
   // =========================================================================
-  // 1. TOP 3D WORLD MAP HERO PARALLAX
+  // 1. CAREER JOURNEY SCROLLYTELLING SEQUENCE (Matches Red Wing Video 00:00 -> 00:05)
+  //    Stage A (0.00 - 0.36): Career Launch (Front Jetliner + Gateway)
+  //    Stage B (0.30 - 0.68): Dynamic Progress Through Journey
+  //    Stage C (0.62 - 1.00): Career Arrival & Success
   // =========================================================================
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: rawHeroScroll } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
+  const landingSeqRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: rawLandingScroll } = useScroll({
+    target: landingSeqRef,
+    offset: ['start start', 'end end'],
   });
-  const heroScroll = useSpring(rawHeroScroll, {
+  const landingScroll = useSpring(rawLandingScroll, {
     stiffness: 65,
-    damping: 22,
+    damping: 24,
     mass: 0.45,
     restDelta: 0.0005,
   });
-  const heroBgScale = useTransform(heroScroll, [0, 1], [1.0, 1.12]);
-  const heroBgY = useTransform(heroScroll, [0, 1], ['0%', '10%']);
+
+  // Stage A: Career Launch (Front-on jetliner zooms forward into clouds)
+  const stage1Opacity = useTransform(landingScroll, [0, 0.28, 0.38], [1, 1, 0]);
+  const stage1Scale = useTransform(landingScroll, [0, 0.38], [1.0, 1.22]);
+  const stage1UiOpacity = useTransform(landingScroll, [0, 0.2, 0.3], [1, 0.9, 0]);
+  const stage1UiY = useTransform(landingScroll, [0, 0.3], [0, -45]);
+
+  // Stage B: Progressing Through Journey
+  const stage2Opacity = useTransform(
+    landingScroll,
+    [0.26, 0.38, 0.62, 0.74],
+    [0, 1, 1, 0]
+  );
+  const stage2Scale = useTransform(landingScroll, [0.26, 0.74], [1.16, 1.0]);
+  const stage2X = useTransform(landingScroll, [0.26, 0.74], ['3%', '-2%']);
+  const stage2TextOpacity = useTransform(
+    landingScroll,
+    [0.34, 0.43, 0.58, 0.68],
+    [0, 1, 1, 0]
+  );
+  const stage2TextY = useTransform(landingScroll, [0.34, 0.45], [28, 0]);
+
+  // Stage C: Career Arrival & Success
+  const stage3Opacity = useTransform(landingScroll, [0.62, 0.75, 1], [0, 1, 1]);
+  const stage3Scale = useTransform(landingScroll, [0.62, 1], [1.12, 1.0]);
+  const stage3Y = useTransform(landingScroll, [0.62, 0.88, 1], ['-4%', '0%', '0%']);
+  const stage3TextOpacity = useTransform(landingScroll, [0.72, 0.82, 1], [0, 1, 1]);
+  const stage3TextY = useTransform(landingScroll, [0.72, 0.84], [28, 0]);
+
+  // Career Journey Progress Bar
+  const telemetryProgress = useTransform(landingScroll, [0, 1], [0.08, 1]);
 
   // =========================================================================
-  // 2. PINNED OVERHEAD SKY FLIGHT SCROLLYTELLING (Matches Screen_Recording_2026-11-21_132701.mp4)
-  //    Enters from far RIGHT edge -> flies smoothly across the sky -> exits LEFT edge
+  // 2. EDITORIAL SIDE-PROFILE AIRCRAFT GLIDE (Matches Video 00:06 - 00:07)
+  // =========================================================================
+  const profileSectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: rawProfileScroll } = useScroll({
+    target: profileSectionRef,
+    offset: ['start 85%', 'end 25%'],
+  });
+  const profileScroll = useSpring(rawProfileScroll, {
+    stiffness: 65,
+    damping: 22,
+    mass: 0.45,
+  });
+  const sideJetX = useTransform(profileScroll, [0, 0.65, 1], ['18%', '0%', '-3%']);
+  const sideJetScale = useTransform(profileScroll, [0, 0.65], [0.94, 1.03]);
+
+  // =========================================================================
+  // 3. PINNED OVERHEAD WORLD MAP FLIGHT (Right-to-Left Global Corridor)
   // =========================================================================
   const skyFlightRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: rawFlightScroll } = useScroll({
@@ -60,17 +162,14 @@ export default function AviationScrollytellingHero() {
     restDelta: 0.0005,
   });
 
-  // Aircraft travels smoothly right-to-left across the entire viewport width
-  const topPlaneX = useTransform(flightScroll, [0, 0.5, 1], ['82vw', '0vw', '-85vw']);
+  const topPlaneX = useTransform(flightScroll, [0, 0.5, 1], ['90vw', '0vw', '-92vw']);
   const topPlaneY = useTransform(flightScroll, [0, 0.5, 1], ['18px', '0px', '-14px']);
   const topPlaneScale = useTransform(flightScroll, [0, 0.5, 1], [0.92, 1.04, 0.96]);
-
-  // Matching sky & cloud background drifts gently left-to-right for realistic airspeed
   const skyBgX = useTransform(flightScroll, [0, 1], ['-3%', '3%']);
   const skyBgScale = useTransform(flightScroll, [0, 0.5, 1], [1.06, 1.1, 1.14]);
 
   // =========================================================================
-  // 3. EXPANDING INLINE PHOTO CAPSULES SCROLL PHYSICS
+  // 4. EXPANDING INLINE PHOTO CAPSULES SCROLL PHYSICS
   // =========================================================================
   const pillSectionRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: rawPillScroll } = useScroll({
@@ -87,22 +186,6 @@ export default function AviationScrollytellingHero() {
   const pill1Width = useTransform(pillScroll, [0, 0.6, 1], [100, 225, 275]);
   const pill2Width = useTransform(pillScroll, [0, 0.6, 1], [100, 240, 290]);
   const pillImgScale = useTransform(pillScroll, [0, 1], [1.15, 1]);
-
-  // =========================================================================
-  // 4. ASYMMETRIC EDITORIAL SHOWCASE SCROLL PHYSICS
-  // =========================================================================
-  const featureRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: rawFeatureScroll } = useScroll({
-    target: featureRef,
-    offset: ['start 88%', 'end 25%'],
-  });
-  const featureScroll = useSpring(rawFeatureScroll, {
-    stiffness: 65,
-    damping: 22,
-    mass: 0.45,
-    restDelta: 0.0005,
-  });
-  const featureImgY = useTransform(featureScroll, [0, 1], [24, -12]);
 
   const stats = data?.liveStats || {
     totalDeployedWorkers: 4854,
@@ -173,350 +256,382 @@ export default function AviationScrollytellingHero() {
   return (
     <div className="bg-white">
       {/* =====================================================================
-          SCENE 1: BRIGHT DAYLIGHT/GOLDEN-HOUR AIRPORT TERMINAL HERO
+          SCENE 1: PINNED 3-STAGE CAREER LAUNCH -> JOURNEY PROGRESS -> CAREER ARRIVAL
+                   (Matches Red Wing Reference Video 00:00 -> 00:05)
          ===================================================================== */}
       <section
-        ref={heroRef}
-        className="relative min-h-[94vh] w-full overflow-hidden flex items-center pt-28 pb-16 bg-slate-900"
+        ref={landingSeqRef}
+        className="relative h-[320svh] sm:h-[350vh] w-full bg-slate-950"
       >
-        <motion.div
-          style={{ scale: heroBgScale, y: heroBgY }}
-          className="absolute inset-0 z-0 will-change-transform"
-        >
-          <img
-            src="/images/hero-terminal.jpg"
-            alt="Apex World International Airport Departure Terminal & Global Skyline"
-            className="w-full h-full object-cover object-center brightness-115"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 via-slate-900/25 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-slate-900/15" />
-        </motion.div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Editorial Column (7 cols) */}
-            <div className="lg:col-span-7 text-white space-y-5">
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/25">
-                <div className="w-7 h-7 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0">
-                  <img
-                    src="/logo.jpg"
-                    alt="Apex Agencies Logo"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="text-xs sm:text-[13px]">
-                  <span className="font-semibold text-white">
-                    {data?.settings?.companyName ||
-                      'Apex World Foreign Employment Agencies (Pvt) Ltd'}
-                  </span>
-                  <span className="hidden sm:inline text-white/50 mx-2">|</span>
-                  <span className="hidden sm:inline text-white/85">
-                    {data?.settings?.slbfeLicenseNumber || 'SLBFE Lic. #3831'}
-                  </span>
-                </div>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-tight leading-[1.08] text-white drop-shadow-sm">
-                Let&rsquo;s build your
-                <br />
-                next global career
-              </h1>
-
-              <p className="text-sm sm:text-base lg:text-[17px] text-white/90 max-w-xl leading-relaxed font-normal drop-shadow-sm">
-                Connecting Sri Lanka&rsquo;s finest trade-tested professionals with verified international employers across the United Arab Emirates, Europe, Japan, Qatar, and Saudi Arabia.
-              </p>
-
-              <div className="pt-1 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="/jobs"
-                  className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-white text-slate-950 font-semibold text-sm shadow-xl hover:bg-slate-100 transition-all"
-                >
-                  <span>Explore Overseas Jobs</span>
-                  <span className="w-8 h-8 rounded-full bg-slate-950 text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </Link>
-
-                <Link
-                  href="/employers"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-950/65 hover:bg-slate-950/85 backdrop-blur-md border border-white/30 text-white font-semibold text-sm transition-all"
-                >
-                  <span>Hire Verified Talent</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Interactive Floating Card (5 cols) */}
-            <div className="lg:col-span-5">
-              <div className="rounded-[26px] bg-white/95 backdrop-blur-xl text-slate-900 p-5 sm:p-6 shadow-2xl border border-white/70">
-                <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 mb-5">
-                  {[
-                    { id: 'seeker' as const, label: 'Find Job', icon: Plane },
-                    { id: 'employer' as const, label: 'Hire Talent', icon: Building2 },
-                    { id: 'apply' as const, label: 'Quick Apply', icon: Briefcase },
-                  ].map((t) => {
-                    const Icon = t.icon;
-                    const active = gatewayTab === t.id;
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => setGatewayTab(t.id)}
-                        className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all ${
-                          active
-                            ? 'bg-white text-slate-950 shadow-sm'
-                            : 'text-slate-600 hover:text-slate-950'
-                        }`}
-                      >
-                        <Icon className="w-3.5 h-3.5 shrink-0" />
-                        <span>{t.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <form onSubmit={handleGatewaySubmit} className="space-y-3.5">
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      {gatewayTab === 'employer'
-                        ? 'Target Recruitment Corridor'
-                        : 'Destination Country'}
-                    </label>
-                    <div className="relative">
-                      <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                      <select
-                        value={selectedCountry}
-                        onChange={(e) => setSelectedCountry(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[13px] font-medium text-slate-900 focus:outline-none focus:border-slate-950"
-                      >
-                        <option value="United Arab Emirates">
-                          United Arab Emirates (Dubai &amp; Abu Dhabi)
-                        </option>
-                        <option value="Romania">
-                          Romania (Bucharest &amp; EU Work Permit)
-                        </option>
-                        <option value="Japan">
-                          Japan (Osaka &amp; Nagoya — SSW Visa)
-                        </option>
-                        <option value="Qatar">
-                          Qatar (Doha &amp; Lusail Marina)
-                        </option>
-                        <option value="Saudi Arabia">
-                          Saudi Arabia (Riyadh &amp; Jeddah)
-                        </option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                        Industry Sector
-                      </label>
-                      <select
-                        value={selectedCategory}
-                        onChange={(e) => setSelectedCategory(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[13px] font-medium text-slate-900 focus:outline-none focus:border-slate-950"
-                      >
-                        <option value="Engineering & Technical">
-                          Engineering &amp; HVAC
-                        </option>
-                        <option value="Construction & Civil">
-                          6G Welding &amp; Civil
-                        </option>
-                        <option value="Healthcare & Caregiving">
-                          Healthcare &amp; Nursing
-                        </option>
-                        <option value="Hospitality & Culinary">
-                          5-Star Hospitality
-                        </option>
-                        <option value="Aviation & Logistics">
-                          Aviation &amp; Logistics
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                        {gatewayTab === 'employer'
-                          ? 'Verification Tier'
-                          : 'Experience Level'}
-                      </label>
-                      <select
-                        value={selectedExperience}
-                        onChange={(e) => setSelectedExperience(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[13px] font-medium text-slate-900 focus:outline-none focus:border-slate-950"
-                      >
-                        <option value="3+ Years Verified">
-                          3+ Years Verified
-                        </option>
-                        <option value="5+ Years Senior">
-                          5+ Years Senior
-                        </option>
-                        <option value="NVQ / Diploma Certified">
-                          NVQ / Diploma Pass
-                        </option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="pt-0.5 flex items-center justify-between text-xs text-slate-500">
-                    <span className="inline-flex items-center gap-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5 text-slate-900" />
-                      SLBFE Verified &amp; Real-Time CRM Synced
-                    </span>
-                    <span className="font-bold text-slate-950">
-                      {gatewayTab === 'employer'
-                        ? `${stats.availableVerifiedTalent} Ready Now`
-                        : `${stats.activeVacanciesCount} Open Seats`}
-                    </span>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full group flex items-center justify-between pl-6 pr-2 py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-[13.5px] font-semibold transition-all shadow-lg"
-                  >
-                    <span>
-                      {gatewayTab === 'seeker' && 'Search Verified Overseas Jobs'}
-                      {gatewayTab === 'employer' && 'Inspect Verified Talent Pool'}
-                      {gatewayTab === 'apply' && 'Proceed to Online Application'}
-                    </span>
-                    <span className="w-8 h-8 rounded-full bg-white text-slate-950 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-                      <Search className="w-3.5 h-3.5" />
-                    </span>
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SCENE 2: BRIGHT DAYLIGHT SATELLITE WORLD MAP + OVERHEAD FLIGHT
-         ===================================================================== */}
-      <section
-        ref={skyFlightRef}
-        className="relative h-[235vh] w-full bg-[#eef5fb] border-b border-slate-200"
-      >
-        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-24 pb-8">
-          {/* Crisp, Natural Daylight Satellite World Map Background (Zero Mist/Fog) */}
+        <div className="sticky top-0 h-[100svh] sm:h-screen w-full overflow-hidden flex flex-col justify-between">
+          {/* STAGE A BACKGROUND: Front-On Jetliner Career Launch (00:00) */}
           <motion.div
-            style={{ x: skyBgX, scale: skyBgScale }}
+            style={{ opacity: stage1Opacity, scale: stage1Scale }}
             className="absolute inset-0 z-0 will-change-transform"
           >
             <img
-              src="/images/hero-world-map.jpg"
-              alt="Photorealistic Satellite World Map Under Flight Corridor"
-              className="w-full h-full object-cover object-center brightness-115 contrast-105 saturate-125"
+              src="/images/flight-sky-front.jpg"
+              alt="Apex World Career Launch - Your Global Journey Begins"
+              className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-slate-950/25 to-slate-950/35" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-slate-950/25" />
           </motion.div>
 
-          {/* Top Clean Frosted-White Editorial Header */}
-          <div className="relative z-10 max-w-3xl mx-auto px-4 pt-3 text-center">
-            <div className="inline-block rounded-2xl bg-white/85 backdrop-blur-md border border-slate-200/90 px-8 py-5 shadow-sm">
-              <div className="text-xs font-bold uppercase tracking-widest text-apex-cobalt">
-                Direct Mobilization • Global Aviation Corridor
-              </div>
-              <h2 className="font-serif text-3xl sm:text-5xl text-slate-950 font-normal tracking-tight mt-1.5 leading-tight">
-                Direct Flights Across Partner Nations.
-              </h2>
-            </div>
-          </div>
+          {/* STAGE B BACKGROUND: Dynamic Career Progress Through Journey (00:03) */}
+          <motion.div
+            style={{ opacity: stage2Opacity, scale: stage2Scale, x: stage2X }}
+            className="absolute inset-0 z-10 pointer-events-none will-change-transform"
+          >
+            <img
+              src="/images/flight-descent-clouds.jpg"
+              alt="Apex World Career Progress - Moving Toward Your Destination"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-slate-950/30" />
+          </motion.div>
 
-          {/* Clean, Uncluttered Sky Corridor for the Overhead Jetliner */}
-          <div className="relative z-10 flex-1 flex items-center justify-center pointer-events-none">
-            {/* Overhead Top-Down Commercial Jetliner Flying Right-to-Left */}
-            <motion.div
-              style={{
-                x: topPlaneX,
-                y: topPlaneY,
-                scale: topPlaneScale,
-              }}
-              className="relative z-20 w-[420px] sm:w-[700px] lg:w-[920px] will-change-transform select-none"
-            >
-              <img
-                src="/images/plane-topdown-left.png"
-                alt="Apex World Commercial Jetliner Flying Over Partner Countries"
-                className="w-full h-auto object-contain drop-shadow-[0_28px_32px_rgba(15,23,42,0.28)]"
-              />
-            </motion.div>
-          </div>
+          {/* STAGE C BACKGROUND: Career Arrival & Success (00:04 - 00:05) */}
+          <motion.div
+            style={{ opacity: stage3Opacity, scale: stage3Scale, y: stage3Y }}
+            className="absolute inset-0 z-20 pointer-events-none will-change-transform"
+          >
+            <img
+              src="/images/flight-landed-runway.jpg"
+              alt="Apex World Career Arrival - Your International Success Awaits"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/25" />
+          </motion.div>
 
-          {/* Sleek Photorealistic Airline Route Strip at Bottom */}
-          <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-3">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-              {[
-                {
-                  code: 'DXB',
-                  country: 'United Arab Emirates',
-                  role: '40+ Eng. & HVAC',
-                  img: '/images/dest-uae.jpg',
-                },
-                {
-                  code: 'OTP',
-                  country: 'Romania (EU)',
-                  role: '40 EU Permits',
-                  img: '/images/dest-romania.jpg',
-                },
-                {
-                  code: 'KIX',
-                  country: 'Japan',
-                  role: '18 SSW Visas',
-                  img: '/images/dest-japan.jpg',
-                },
-                {
-                  code: 'DOH',
-                  country: 'Qatar',
-                  role: '30 Resort Chefs',
-                  img: '/images/dest-qatar.jpg',
-                },
-                {
-                  code: 'RUH',
-                  country: 'Saudi Arabia',
-                  role: '50 Airside Roles',
-                  img: '/images/dest-saudi.jpg',
-                },
-              ].map((hub) => (
-                <Link
-                  key={hub.code}
-                  href="/jobs"
-                  className="group flex items-center gap-3 p-2 pr-3.5 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-slate-200 shadow-md transition-all"
-                >
-                  <img
-                    src={hub.img}
-                    alt={hub.country}
-                    className="w-10 h-10 rounded-full object-cover shrink-0 border border-slate-200 group-hover:scale-105 transition-transform"
-                  />
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold text-slate-950 truncate">
-                      {hub.country}
+          {/* STAGE A FOREGROUND UI: Hero Headline + Quick Search Gateway */}
+          <motion.div
+            style={{ opacity: stage1UiOpacity, y: stage1UiY }}
+            className="relative z-30 flex-1 flex items-center pt-24 sm:pt-28 pb-10"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                {/* Left Editorial Column (7 cols) */}
+                <div className="lg:col-span-7 text-white space-y-4 sm:space-y-5">
+                  <div className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2 rounded-2xl sm:rounded-full bg-slate-950/75 backdrop-blur-md border border-white/25 max-w-full">
+                    <div className="w-7 h-7 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0">
+                      <img
+                        src="/logo.jpg"
+                        alt="Apex Agencies Logo"
+                        className="w-full h-full object-contain"
+                      />
                     </div>
-                    <div className="text-[11px] font-medium text-slate-500 truncate">
-                      {hub.code} • {hub.role}
+                    <div className="text-xs sm:text-[13px] leading-snug min-w-0">
+                      <span className="font-semibold text-white">
+                        {data?.settings?.companyName ||
+                          'Apex World Foreign Employment Agencies (Pvt) Ltd'}
+                      </span>
+                      <span className="hidden sm:inline text-white/50 mx-2">|</span>
+                      <span className="block sm:inline text-[11px] sm:text-[13px] text-sky-200 sm:text-white/85">
+                        {data?.settings?.slbfeLicenseNumber || 'SLBFE Lic. #3831'}
+                      </span>
                     </div>
                   </div>
-                </Link>
-              ))}
-            </div>
 
-            <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200 shadow-sm text-xs font-medium text-slate-600">
-              <span className="px-3 py-1.5 rounded-xl">01. Global Careers</span>
-              <span className="px-3 py-1.5 rounded-xl">02. Destinations</span>
-              <span className="px-3 py-1.5 rounded-xl">03. Verified Talent</span>
-              <span className="px-3 py-1.5 rounded-xl bg-slate-950 text-white font-semibold">
-                04. Direct Flights
+                  <h1 className="text-[34px] sm:text-5xl lg:text-[58px] font-semibold tracking-tight leading-[1.08] text-white drop-shadow-md">
+                    Let&rsquo;s build your
+                    <br />
+                    next global career
+                  </h1>
+
+                  <p className="text-[15px] sm:text-base lg:text-[17px] text-white/95 max-w-xl leading-relaxed font-normal drop-shadow">
+                    Connecting Sri Lanka&rsquo;s finest trade-tested professionals with verified international employers—scroll down to journey from career launch to international success.
+                  </p>
+
+                  <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5">
+                    <Link
+                      href="/jobs"
+                      className="group inline-flex items-center justify-between sm:justify-start gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-white text-slate-950 font-semibold text-sm shadow-xl hover:bg-slate-100 transition-all"
+                    >
+                      <span>Explore Overseas Jobs</span>
+                      <span className="w-8 h-8 rounded-full bg-slate-950 text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/employers"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-full bg-slate-950/70 hover:bg-slate-950/90 backdrop-blur-md border border-white/30 text-white font-semibold text-sm transition-all"
+                    >
+                      <span>Hire Verified Talent</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Right Interactive Floating Card (5 cols) */}
+                <div className="lg:col-span-5">
+                  <div className="rounded-[26px] bg-white/95 backdrop-blur-xl text-slate-900 p-5 sm:p-6 shadow-2xl border border-white/70">
+                    <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 mb-4">
+                      {[
+                        { id: 'seeker' as const, label: 'Find Job', icon: Plane },
+                        { id: 'employer' as const, label: 'Hire Talent', icon: Building2 },
+                        { id: 'apply' as const, label: 'Quick Apply', icon: Briefcase },
+                      ].map((t) => {
+                        const Icon = t.icon;
+                        const active = gatewayTab === t.id;
+                        return (
+                          <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => setGatewayTab(t.id)}
+                            className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all ${
+                              active
+                                ? 'bg-white text-slate-950 shadow-sm'
+                                : 'text-slate-600 hover:text-slate-950'
+                            }`}
+                          >
+                            <Icon className="w-3.5 h-3.5 shrink-0" />
+                            <span>{t.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <form onSubmit={handleGatewaySubmit} className="space-y-3">
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                          {gatewayTab === 'employer'
+                            ? 'Target Recruitment Corridor'
+                            : 'Destination Country'}
+                        </label>
+                        <div className="relative">
+                          <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                          <select
+                            value={selectedCountry}
+                            onChange={(e) => setSelectedCountry(e.target.value)}
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[13px] font-medium text-slate-900 focus:outline-none focus:border-slate-950"
+                          >
+                            <option value="United Arab Emirates">
+                              United Arab Emirates (Dubai &amp; Abu Dhabi)
+                            </option>
+                            <option value="Romania">
+                              Romania (Bucharest &amp; EU Work Permit)
+                            </option>
+                            <option value="Japan">
+                              Japan (Osaka &amp; Nagoya — SSW Visa)
+                            </option>
+                            <option value="Qatar">
+                              Qatar (Doha &amp; Lusail Marina)
+                            </option>
+                            <option value="Saudi Arabia">
+                              Saudi Arabia (Riyadh &amp; Jeddah)
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                            Industry Sector
+                          </label>
+                          <select
+                            value={selectedCategory}
+                            onChange={(e) => setSelectedCategory(e.target.value)}
+                            className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[13px] font-medium text-slate-900 focus:outline-none focus:border-slate-950"
+                          >
+                            <option value="Engineering & Technical">
+                              Engineering &amp; HVAC
+                            </option>
+                            <option value="Construction & Civil">
+                              6G Welding &amp; Civil
+                            </option>
+                            <option value="Healthcare & Caregiving">
+                              Healthcare &amp; Nursing
+                            </option>
+                            <option value="Hospitality & Culinary">
+                              5-Star Hospitality
+                            </option>
+                            <option value="Aviation & Logistics">
+                              Aviation &amp; Logistics
+                            </option>
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                            {gatewayTab === 'employer'
+                              ? 'Verification Tier'
+                              : 'Experience Level'}
+                          </label>
+                          <select
+                            value={selectedExperience}
+                            onChange={(e) => setSelectedExperience(e.target.value)}
+                            className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[13px] font-medium text-slate-900 focus:outline-none focus:border-slate-950"
+                          >
+                            <option value="3+ Years Verified">
+                              3+ Years Verified
+                            </option>
+                            <option value="5+ Years Senior">
+                              5+ Years Senior
+                            </option>
+                            <option value="NVQ / Diploma Certified">
+                              NVQ / Diploma Pass
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="pt-0.5 flex items-center justify-between text-xs text-slate-500">
+                        <span className="inline-flex items-center gap-1.5">
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                          SLBFE Lic. #3831 Verified
+                        </span>
+                        <span className="font-bold text-slate-950">
+                          {gatewayTab === 'employer'
+                            ? `${stats.availableVerifiedTalent} Ready Now`
+                            : `${stats.activeVacanciesCount} Open Seats`}
+                        </span>
+                      </div>
+
+                      <button
+                        type="submit"
+                        className="w-full group flex items-center justify-between pl-6 pr-2 py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-[13.5px] font-semibold transition-all shadow-lg"
+                      >
+                        <span>
+                          {gatewayTab === 'seeker' && 'Search Verified Overseas Jobs'}
+                          {gatewayTab === 'employer' && 'Inspect Verified Talent Pool'}
+                          {gatewayTab === 'apply' && 'Proceed to Online Application'}
+                        </span>
+                        <span className="w-8 h-8 rounded-full bg-white text-slate-950 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                          <Search className="w-3.5 h-3.5" />
+                        </span>
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* STAGE B OVERLAY CAPTION: Progressing Through Journey (Matches 00:03) */}
+          <motion.div
+            style={{ opacity: stage2TextOpacity, y: stage2TextY }}
+            className="pointer-events-none absolute inset-x-0 bottom-16 sm:bottom-20 z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
+            <div className="max-w-2xl space-y-2.5">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-apex-navy/80 border border-white/20 backdrop-blur-md text-xs font-bold uppercase tracking-widest text-apex-blue">
+                <Plane className="w-3.5 h-3.5" />
+                Career Progress • Global Opportunity Corridor
               </span>
-              <span className="px-3 py-1.5 rounded-xl">05. Placed Stories</span>
+              <h2 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal text-white tracking-tight leading-[1.08] drop-shadow-lg">
+                Nonstop from Colombo,
+                <br />
+                to 18+ partner nations.
+              </h2>
+              <p className="text-sm sm:text-base text-white/90 max-w-lg drop-shadow">
+                Full embassy visa clearance, SLBFE legal protection, and direct airside mobilization for trade-tested Sri Lankan talent.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* STAGE C OVERLAY CAPTION: Career Arrival & Success (Matches 00:04 - 00:05) */}
+          <motion.div
+            style={{ opacity: stage3TextOpacity, y: stage3TextY }}
+            className="absolute inset-x-0 bottom-16 sm:bottom-20 z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+              <div className="max-w-2xl space-y-2.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 backdrop-blur-md text-xs font-bold uppercase tracking-widest text-emerald-300">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Career Arrival • Opportunity Confirmed
+                </span>
+                <h2 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal text-white tracking-tight leading-[1.08] drop-shadow-lg">
+                  The door opens where
+                  <br />
+                  your global career begins.
+                </h2>
+                <p className="text-sm sm:text-base text-white/90 max-w-lg drop-shadow">
+                  Airport reception, verified accommodation, and tax-free international contracts waiting on arrival across Dubai, Europe, Japan, and Doha.
+                </p>
+              </div>
+
+              <Link
+                href="/apply"
+                className="self-start sm:self-auto inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-sky-50 text-apex-navy font-bold text-sm shadow-2xl transition-all"
+              >
+                <span>Start Your Career Journey</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Bottom Scroll Career Journey Progress Strip */}
+          <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 w-full">
+            <div className="flex items-center gap-4 text-[11px] font-mono uppercase tracking-wider text-white/80">
+              <span>01 Career Launch</span>
+              <div className="flex-1 h-1 rounded-full bg-white/20 overflow-hidden">
+                <motion.div
+                  style={{ scaleX: telemetryProgress }}
+                  className="h-full bg-gradient-to-r from-apex-blue via-sky-300 to-emerald-400 origin-left rounded-full"
+                />
+              </div>
+              <span>03 Career Arrival</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SCENE 3: EDITORIAL STATEMENT WITH SCROLL-EXPANDING INLINE PHOTO PILLS
+          SCENE 2: CLEAN EDITORIAL SIDE-PROFILE CAREER SHOWCASE (Matches 00:06 - 00:07)
+         ===================================================================== */}
+      <section
+        ref={profileSectionRef}
+        className="py-20 sm:py-28 bg-white border-b border-slate-200/80 overflow-hidden"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-5 space-y-5">
+              <span className="text-xs font-bold uppercase tracking-widest text-apex-cobalt">
+                The Deployment Fleet • SLBFE #3831
+              </span>
+              <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-apex-navy leading-[1.12]">
+                {stats.totalDeployedWorkers.toLocaleString()}+ careers launched,{' '}
+                <span className="text-slate-400">
+                  {stats.approvalRatePercent}% visa clearance, and seamless arrival.
+                </span>
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                From practical trade testing in Sri Lanka to embassy stamping and boarding at Bandaranaike International Airport (CMB), every stage is tracked live for both candidates and employers.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link
+                  href="/portal/login"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-apex-navy hover:bg-apex-cobalt text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
+                >
+                  <Compass className="w-4 h-4 text-apex-blue" />
+                  <span>Track Live Visa Status</span>
+                </Link>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-300 hover:border-apex-navy text-apex-navy text-xs sm:text-sm font-semibold transition-all"
+                >
+                  <span>Inspect Licence #3831</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 relative flex items-center justify-center">
+              <div className="w-full overflow-hidden rounded-3xl shadow-luxury border border-slate-200/80">
+                <img
+                  src="/images/deployment-workforce.jpg"
+                  alt="Apex World Deployed International Workforce"
+                  className="w-full h-auto object-cover select-none"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SCENE 5: EDITORIAL STATEMENT WITH SCROLL-EXPANDING INLINE PHOTO PILLS
          ===================================================================== */}
       <section
         ref={pillSectionRef}
@@ -527,17 +642,17 @@ export default function AviationScrollytellingHero() {
             APEX WORLD FOREIGN EMPLOYMENT AGENCIES (PVT) LTD
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-normal tracking-tight text-slate-950 leading-[1.22] flex flex-wrap items-center justify-center gap-x-3.5 gap-y-3">
+          <h2 className="text-[28px] sm:text-5xl lg:text-[52px] font-normal tracking-tight text-slate-950 leading-[1.24] flex flex-wrap items-center justify-center gap-x-3 gap-y-2.5">
             <span>Take the step and explore</span>
 
             <motion.span
               style={{ width: pill1Width }}
-              className="inline-flex h-12 sm:h-16 max-w-[44vw] sm:max-w-none rounded-full overflow-hidden align-middle shadow-md border border-slate-200 shrink-0 will-change-transform"
+              className="inline-flex h-10 sm:h-16 max-w-[36vw] sm:max-w-none rounded-full overflow-hidden align-middle shadow-md border border-slate-200 shrink-0 will-change-transform"
             >
               <motion.img
                 style={{ scale: pillImgScale }}
                 src="/images/hero-world-map.jpg"
-                alt="Global Aviation Network"
+                alt="Global Career Network"
                 className="w-full h-full object-cover will-change-transform"
               />
             </motion.span>
@@ -547,7 +662,7 @@ export default function AviationScrollytellingHero() {
 
             <motion.span
               style={{ width: pill2Width }}
-              className="inline-flex h-12 sm:h-16 max-w-[44vw] sm:max-w-none rounded-full overflow-hidden align-middle shadow-md border border-slate-200 shrink-0 will-change-transform"
+              className="inline-flex h-10 sm:h-16 max-w-[36vw] sm:max-w-none rounded-full overflow-hidden align-middle shadow-md border border-slate-200 shrink-0 will-change-transform"
             >
               <motion.img
                 style={{ scale: pillImgScale }}
@@ -561,110 +676,13 @@ export default function AviationScrollytellingHero() {
           </h2>
 
           <p className="mt-7 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Every candidate placement and foreign employer demand is verified by our Colombo technical screening desk, ensuring legal contract transparency, embassy visa compliance, and rapid airside mobilization.
+            Every candidate placement and foreign employer demand is verified by our technical screening desk, ensuring legal contract transparency, embassy visa compliance, and rapid airside mobilization.
           </p>
         </div>
       </section>
 
       {/* =====================================================================
-          SCENE 4: ASYMMETRIC PHOTOREALISTIC SHOWCASE + LARGE VERTICAL METRICS
-         ===================================================================== */}
-      <section
-        ref={featureRef}
-        className="py-20 sm:py-24 bg-white border-b border-slate-100"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6">
-              <motion.div
-                style={{ y: featureImgY }}
-                className="relative rounded-[26px] overflow-hidden shadow-xl border border-slate-200 aspect-[4/3] will-change-transform"
-              >
-                <img
-                  src="/images/feature-airport.jpg"
-                  alt="International Aviation Terminal & Global Workforce"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4 text-white">
-                  <div>
-                    <div className="text-xs uppercase tracking-wider text-white/80 font-medium">
-                      Direct Aviation &amp; Consular Corridor
-                    </div>
-                    <div className="text-sm sm:text-base font-semibold mt-0.5">
-                      Colombo (CMB) to 18+ Global Employment Hubs
-                    </div>
-                  </div>
-                  <Link
-                    href="/placed-candidates"
-                    className="w-10 h-10 rounded-full bg-white text-slate-950 flex items-center justify-center shrink-0 hover:scale-105 transition-transform"
-                  >
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </motion.div>
-            </div>
-
-            <div className="lg:col-span-6 space-y-7">
-              <div>
-                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-slate-950 leading-[1.16]">
-                  Global recruitment brings you closer to new careers, enterprises, and prosperity
-                </h2>
-                <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Whether you are a skilled Sri Lankan professional seeking a tax-free overseas contract or an international HR director hiring trade-tested manpower, Apex World delivers end-to-end reliability.
-                </p>
-              </div>
-
-              <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
-                <div className="py-5 flex items-baseline justify-between gap-4">
-                  <span className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-950">
-                    {stats.approvalRatePercent}%
-                  </span>
-                  <div className="text-right">
-                    <div className="text-sm sm:text-base font-bold text-slate-900">
-                      Visa Approval &amp; SLBFE Compliance
-                    </div>
-                    <div className="text-xs text-slate-500 mt-0.5">
-                      Verified embassy &amp; consular documentation
-                    </div>
-                  </div>
-                </div>
-
-                <div className="py-5 flex items-baseline justify-between gap-4">
-                  <span className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-950">
-                    {stats.partnerCountries}+
-                  </span>
-                  <div className="text-right">
-                    <div className="text-sm sm:text-base font-bold text-slate-900">
-                      Partner Destination Nations
-                    </div>
-                    <div className="text-xs text-slate-500 mt-0.5">
-                      Middle East, European Union &amp; East Asia
-                    </div>
-                  </div>
-                </div>
-
-                <div className="py-5 flex items-baseline justify-between gap-4">
-                  <span className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-950">
-                    {stats.totalDeployedWorkers.toLocaleString()}+
-                  </span>
-                  <div className="text-right">
-                    <div className="text-sm sm:text-base font-bold text-slate-900">
-                      Deployed Sri Lankan Professionals
-                    </div>
-                    <div className="text-xs text-slate-500 mt-0.5">
-                      Engineering, Welding, Healthcare, Culinary &amp; Aviation
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SCENE 5: "EXPERIENCE OUR DESTINATIONS" STAGGERED COUNTRY BENTO GRID
+          SCENE 6: "EXPERIENCE OUR DESTINATIONS" STAGGERED COUNTRY BENTO GRID
          ===================================================================== */}
       <section className="py-20 sm:py-24 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -723,7 +741,7 @@ export default function AviationScrollytellingHero() {
       </section>
 
       {/* =====================================================================
-          SCENE 6: DUAL-GATEWAY PORTAL CARDS (FOR JOB SEEKERS & FOREIGN EMPLOYERS)
+          SCENE 7: DUAL-GATEWAY PORTAL CARDS (WITH SPRING HOVER ZOOM)
          ===================================================================== */}
       <section className="py-20 bg-gradient-to-b from-slate-50 via-sky-50/35 to-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

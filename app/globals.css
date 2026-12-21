@@ -13,6 +13,8 @@ html {
   font-size: 16px;
   overflow-x: clip;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -21,6 +23,58 @@ body {
   color: #06142e;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   line-height: 1.55;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #020617;
+  color: #f1f5f9;
+}
+
+/* Global Night Mode (dark) adaptations for light-mode utility classes */
+html.dark .bg-white {
+  background-color: #0f172a !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-apex-surface {
+  background-color: #020617 !important;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-apex-navy {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+  border-color: #1e293b !important;
+}
+
+html.dark input:not([type='file']):not([type='checkbox']):not([type='radio']),
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
 }
 
 /* Crisp, comfortable global form typography for all application, employer & portal forms */
@@ -46,6 +100,36 @@ body {
   font-size: 1rem !important;
   padding-top: 0.95rem !important;
   padding-bottom: 0.95rem !important;
+}
+
+/* Mobile-first iOS & Android input readability (prevents iOS Safari auto-zoom on tap & keeps letters crisp) */
+@media (max-width: 767px) {
+  input:not([type='file']):not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+    min-height: 46px;
+  }
+
+  .portal-form label {
+    font-size: 0.96rem !important;
+    line-height: 1.4rem !important;
+  }
+
+  .portal-form p {
+    font-size: 0.875rem !important;
+    line-height: 1.4rem !important;
+  }
+}
+
+/* Hide horizontal scrollbar on touch swipe carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Smooth dual-direction footer country flags marquee */

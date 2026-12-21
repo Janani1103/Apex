@@ -47,7 +47,7 @@ export default function FloatingWhatsApp() {
   ];
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-6 right-3.5 sm:right-6 z-50 flex flex-col items-end">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -55,7 +55,7 @@ export default function FloatingWhatsApp() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="mb-3.5 w-80 sm:w-96 rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
+            className="mb-3 w-[calc(100vw-1.75rem)] max-w-[360px] sm:w-96 sm:max-w-none rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
           >
             <div className="bg-[#075E54] p-4 text-white flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">

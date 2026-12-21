@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Save, ShieldCheck, Lock } from 'lucide-react';
+import Link from 'next/link';
+import { Save, ShieldCheck, Lock, Smartphone } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 
 export default function AdminDynamicSettingsPage() {
@@ -104,14 +105,23 @@ function SettingsFormInner({
 
   return (
     <div className="max-w-4xl space-y-6">
-      <div>
-        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-apex-navy">
-          Dynamic Site Settings &amp; Global Contact Configuration
-        </h1>
-        <p className="text-xs text-slate-500 mt-0.5">
-          Update the Office WhatsApp Number (default <code>+94 76 943 3869</code>
-          ), Notification Email, SLBFE License Badge, and Live Trust Metrics without touching code.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-apex-navy">
+            Dynamic Site Settings &amp; Global Contact Configuration
+          </h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Update the Office WhatsApp Number (default <code>+94 76 943 3869</code>
+            ), Notification Email, SLBFE License Badge, and Live Trust Metrics without touching code.
+          </p>
+        </div>
+        <Link
+          href="/admin/settings/security"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-apex-navy hover:bg-apex-cobalt text-white text-xs font-bold shadow-sm transition-all"
+        >
+          <Smartphone className="w-4 h-4 text-apex-blue" />
+          <span>2FA &amp; Account Security →</span>
+        </Link>
       </div>
 
       {!isSuperAdmin && (

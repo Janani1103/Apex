@@ -15,8 +15,19 @@ import EmployerRequest from '@/models/EmployerRequest';
 import SiteSettings from '@/models/SiteSettings';
 import AuditLog from '@/models/AuditLog';
 import VisaInquiry from '@/models/VisaInquiry';
-import { hashPassword, type AdminTokenPayload, type ClientTokenPayload } from './auth';
+import {
+  hashPassword,
+  invalidateUserTokenCache,
+  type AdminTokenPayload,
+  type ClientTokenPayload,
+} from './auth';
 import { createDefaultTrackingTimeline, type TrackingTimelineItem } from './trackingTimeline';
+import {
+  encryptField,
+  decryptField,
+  encryptSensitiveRecordFields,
+  decryptSensitiveRecordFields,
+} from './encryption';
 
 export async function getSiteSettingsData() {
   const { mode } = await connectToDatabase();
@@ -213,16 +224,18 @@ export async function createPublicApplication(data: Record<string, any>) {
     updatedAt: new Date().toISOString(),
   };
 
+  const encryptedPayload = encryptSensitiveRecordFields(payload);
+
   if (mode === 'mongodb') {
-    const doc = await Application.create(payload);
-    return doc.toObject();
+    const doc = await Application.create(encryptedPayload);
+    return decryptSensitiveRecordFields(doc.toObject());
   }
 
   const store = ensureLocalStore();
-  const item = { _id: `app-${Date.now()}`, ...payload };
+  const item = { _id: `app-${Date.now()}`, ...encryptedPayload };
   store.applications.unshift(item);
   persistLocalStore(store);
-  return item;
+  return decryptSensitiveRecordFields(item);
 }
 
 export async function createPublicEmployerRequest(data: Record<string, any>) {
@@ -305,7 +318,9 @@ export async function createEmployerSubmittedJob(data: Record<string, any>) {
 export async function findAdminUserByEmail(email: string) {
   const { mode } = await connectToDatabase();
   if (mode === 'mongodb') {
-    const user = await User.findOne({ email: email.toLowerCase() }).select('+passwordHash').lean();
+    const user = await User.findOne({ email: email.toLowerCase() })
+      .select('+passwordHash +twoFactorSecret +twoFactorBackupCodes')
+      .lean();
     if (user) return user;
   }
   const store = ensureLocalStore();
@@ -349,9 +364,10 @@ export async function recordAuditLog(params: {
 export async function getAdminAllWorkers() {
   const { mode } = await connectToDatabase();
   if (mode === 'mongodb') {
-    return Worker.find().sort({ createdAt: -1 }).lean();
+    const docs = await Worker.find().sort({ createdAt: -1 }).lean();
+    return docs.map((d) => decryptSensitiveRecordFields(d));
   }
-  return ensureLocalStore().workers;
+  return ensureLocalStore().workers.map((w) => decryptSensitiveRecordFields(w));
 }
 
 export async function createAdminWorker(
@@ -416,14 +432,17 @@ export async function createAdminWorker(
     updatedAt: new Date().toISOString(),
   };
 
+  const encryptedPayload = encryptSensitiveRecordFields(payload);
+
   let created: any;
   if (mode === 'mongodb') {
-    const doc = await Worker.create(payload);
-    created = doc.toObject();
+    const doc = await Worker.create(encryptedPayload);
+    created = decryptSensitiveRecordFields(doc.toObject());
   } else {
-    created = { _id: `worker-${Date.now()}`, ...payload };
-    store.workers.unshift(created);
+    const saved = { _id: `worker-${Date.now()}`, ...encryptedPayload };
+    store.workers.unshift(saved);
     persistLocalStore(store);
+    created = decryptSensitiveRecordFields(saved);
   }
 
   await recordAuditLog({
@@ -446,14 +465,16 @@ export async function updateAdminWorker(
   ipAddress: string
 ) {
   const { mode } = await connectToDatabase();
+  const encryptedUpdates = encryptSensitiveRecordFields(updates);
   let updated: any = null;
 
   if (mode === 'mongodb') {
-    updated = await Worker.findOneAndUpdate(
+    const doc = await Worker.findOneAndUpdate(
       { $or: [{ workerId: idOrWorkerId }, { _id: idOrWorkerId }] },
-      { $set: updates },
+      { $set: encryptedUpdates },
       { new: true }
     ).lean();
+    updated = doc ? decryptSensitiveRecordFields(doc) : null;
   } else {
     const store = ensureLocalStore();
     const idx = store.workers.findIndex(
@@ -462,11 +483,11 @@ export async function updateAdminWorker(
     if (idx !== -1) {
       store.workers[idx] = {
         ...store.workers[idx],
-        ...updates,
+        ...encryptedUpdates,
         updatedAt: new Date().toISOString(),
       };
       persistLocalStore(store);
-      updated = store.workers[idx];
+      updated = decryptSensitiveRecordFields(store.workers[idx]);
     }
   }
 
@@ -688,11 +709,14 @@ export async function getAdminApplicationsAndRequests() {
       Application.find().sort({ createdAt: -1 }).lean(),
       EmployerRequest.find().sort({ createdAt: -1 }).lean(),
     ]);
-    return { applications, employerRequests };
+    return {
+      applications: applications.map((a) => decryptSensitiveRecordFields(a)),
+      employerRequests,
+    };
   }
   const store = ensureLocalStore();
   return {
-    applications: store.applications,
+    applications: store.applications.map((a) => decryptSensitiveRecordFields(a)),
     employerRequests: store.employerRequests,
   };
 }
@@ -827,9 +851,12 @@ export async function getAdminAuditLogs() {
 export async function getAdminAllVisaInquiries() {
   const { mode } = await connectToDatabase();
   if (mode === 'mongodb') {
-    return VisaInquiry.find().sort({ createdAt: -1 }).lean();
+    const docs = await VisaInquiry.find().sort({ createdAt: -1 }).lean();
+    return docs.map((d) => decryptSensitiveRecordFields(d));
   }
-  return ensureLocalStore().visaInquiries || [];
+  return (ensureLocalStore().visaInquiries || []).map((v) =>
+    decryptSensitiveRecordFields(v)
+  );
 }
 
 export async function createAdminVisaInquiry(
@@ -874,14 +901,17 @@ export async function createAdminVisaInquiry(
     updatedAt: new Date().toISOString(),
   };
 
+  const encryptedPayload = encryptSensitiveRecordFields(payload);
+
   let created: any;
   if (mode === 'mongodb') {
-    const doc = await VisaInquiry.create(payload);
-    created = doc.toObject();
+    const doc = await VisaInquiry.create(encryptedPayload);
+    created = decryptSensitiveRecordFields(doc.toObject());
   } else {
-    created = { _id: `visa-${Date.now()}`, ...payload };
-    store.visaInquiries.unshift(created);
+    const saved = { _id: `visa-${Date.now()}`, ...encryptedPayload };
+    store.visaInquiries.unshift(saved);
     persistLocalStore(store);
+    created = decryptSensitiveRecordFields(saved);
   }
 
   await recordAuditLog({
@@ -1308,4 +1338,266 @@ export async function updateClientPassword(
     return true;
   }
   return false;
+}
+
+// ============================================================================
+// ZERO-TRUST SECURITY: 2FA, SESSION REVOCATION & SUSPICIOUS LOGIN TELEMETRY
+// ============================================================================
+
+export async function findUserByIdWithSecrets(userId: string) {
+  const { mode } = await connectToDatabase();
+  if (mode === 'mongodb') {
+    const doc = await User.findById(userId)
+      .select('+passwordHash +twoFactorSecret +twoFactorBackupCodes')
+      .lean();
+    if (doc) return doc;
+  }
+  const store = ensureLocalStore();
+  return store.users.find((u) => String(u._id) === String(userId)) || null;
+}
+
+export async function recordAdminLoginDeviceCheck(params: {
+  userId: string;
+  ip: string;
+  userAgent: string;
+}): Promise<{
+  isSuspiciousNewDevice: boolean;
+  previousIp: string;
+  previousUserAgent: string;
+  superAdminEmails: string[];
+}> {
+  const { mode } = await connectToDatabase();
+  const store = ensureLocalStore();
+
+  let previousIp = '';
+  let previousUserAgent = '';
+  let superAdminEmails: string[] = [];
+
+  if (mode === 'mongodb') {
+    const existing = await User.findById(params.userId).lean();
+    previousIp = existing?.lastLoginIp || '';
+    previousUserAgent = existing?.lastLoginUserAgent || '';
+    await User.updateOne(
+      { _id: params.userId },
+      {
+        $set: {
+          lastLogin: new Date(),
+          lastLoginIp: params.ip,
+          lastLoginUserAgent: params.userAgent,
+        },
+      }
+    );
+    const admins = await User.find({ role: 'SUPER_ADMIN', isActive: true })
+      .select('email')
+      .lean();
+    superAdminEmails = admins.map((a) => a.email).filter(Boolean);
+  } else {
+    const idx = store.users.findIndex((u) => String(u._id) === String(params.userId));
+    if (idx !== -1) {
+      previousIp = store.users[idx].lastLoginIp || '';
+      previousUserAgent = store.users[idx].lastLoginUserAgent || '';
+      store.users[idx].lastLogin = new Date().toISOString();
+      store.users[idx].lastLoginIp = params.ip;
+      store.users[idx].lastLoginUserAgent = params.userAgent;
+      persistLocalStore(store);
+    }
+    superAdminEmails = store.users
+      .filter((u) => u.role === 'SUPER_ADMIN' && u.isActive !== false)
+      .map((u) => u.email)
+      .filter(Boolean);
+  }
+
+  const hadBaseline = Boolean(previousIp || previousUserAgent);
+  const ipChanged = Boolean(previousIp && previousIp !== params.ip);
+  const uaChanged = Boolean(previousUserAgent && previousUserAgent !== params.userAgent);
+
+  return {
+    isSuspiciousNewDevice: hadBaseline && (ipChanged || uaChanged),
+    previousIp,
+    previousUserAgent,
+    superAdminEmails,
+  };
+}
+
+export async function saveAdminTwoFactorSetup(params: {
+  userId: string;
+  plainSecret: string;
+  hashedBackupCodes: string[];
+  enabled: boolean;
+}) {
+  const { mode } = await connectToDatabase();
+  const encryptedSecret = params.plainSecret ? encryptField(params.plainSecret) : '';
+
+  if (mode === 'mongodb') {
+    await User.updateOne(
+      { _id: params.userId },
+      {
+        $set: {
+          twoFactorEnabled: params.enabled,
+          twoFactorSecret: encryptedSecret,
+          twoFactorBackupCodes: params.hashedBackupCodes,
+        },
+      }
+    );
+    return true;
+  }
+
+  const store = ensureLocalStore();
+  const idx = store.users.findIndex((u) => String(u._id) === String(params.userId));
+  if (idx !== -1) {
+    store.users[idx].twoFactorEnabled = params.enabled;
+    store.users[idx].twoFactorSecret = encryptedSecret;
+    store.users[idx].twoFactorBackupCodes = params.hashedBackupCodes;
+    store.users[idx].updatedAt = new Date().toISOString();
+    persistLocalStore(store);
+    return true;
+  }
+  return false;
+}
+
+export function getDecryptedUserTwoFactorSecret(user: any): string {
+  if (!user?.twoFactorSecret) return '';
+  return decryptField(user.twoFactorSecret);
+}
+
+export async function updateUserBackupCodes(userId: string, remainingHashes: string[]) {
+  const { mode } = await connectToDatabase();
+  if (mode === 'mongodb') {
+    await User.updateOne(
+      { _id: userId },
+      { $set: { twoFactorBackupCodes: remainingHashes } }
+    );
+    return;
+  }
+  const store = ensureLocalStore();
+  const idx = store.users.findIndex((u) => String(u._id) === String(userId));
+  if (idx !== -1) {
+    store.users[idx].twoFactorBackupCodes = remainingHashes;
+    persistLocalStore(store);
+  }
+}
+
+export async function getAdminAllUsers() {
+  const { mode } = await connectToDatabase();
+  if (mode === 'mongodb') {
+    const docs = await User.find().sort({ role: 1, createdAt: -1 }).lean();
+    return docs.map((u) => ({
+      _id: String(u._id),
+      name: u.name,
+      email: u.email,
+      role: u.role,
+      isActive: u.isActive !== false,
+      tokenVersion: u.tokenVersion ?? 0,
+      twoFactorEnabled: Boolean(u.twoFactorEnabled),
+      clientCode: u.clientCode || '',
+      lastLogin: u.lastLogin || null,
+      lastLoginIp: u.lastLoginIp || '',
+      lastLoginUserAgent: u.lastLoginUserAgent || '',
+    }));
+  }
+
+  const store = ensureLocalStore();
+  return store.users.map((u: any) => ({
+    _id: String(u._id),
+    name: u.name,
+    email: u.email,
+    role: u.role,
+    isActive: u.isActive !== false,
+    tokenVersion: u.tokenVersion ?? 0,
+    twoFactorEnabled: Boolean(u.twoFactorEnabled),
+    clientCode: u.clientCode || '',
+    lastLogin: u.lastLogin || null,
+    lastLoginIp: u.lastLoginIp || '',
+    lastLoginUserAgent: u.lastLoginUserAgent || '',
+  }));
+}
+
+export async function revokeAllUserSessions(params: {
+  targetUserId: string;
+  actor: AdminTokenPayload;
+  ipAddress: string;
+}) {
+  const { mode } = await connectToDatabase();
+  let targetUser: any = null;
+
+  if (mode === 'mongodb') {
+    targetUser = await User.findByIdAndUpdate(
+      params.targetUserId,
+      { $inc: { tokenVersion: 1 } },
+      { new: true }
+    ).lean();
+  } else {
+    const store = ensureLocalStore();
+    const idx = store.users.findIndex(
+      (u) => String(u._id) === String(params.targetUserId)
+    );
+    if (idx !== -1) {
+      store.users[idx].tokenVersion = Number(store.users[idx].tokenVersion || 0) + 1;
+      store.users[idx].updatedAt = new Date().toISOString();
+      persistLocalStore(store);
+      targetUser = store.users[idx];
+    }
+  }
+
+  if (!targetUser) return null;
+
+  invalidateUserTokenCache(String(targetUser._id));
+
+  await recordAuditLog({
+    action: 'FORCE_LOGOUT_ALL_DEVICES',
+    category: 'AUTH',
+    actor: params.actor,
+    targetType: 'User',
+    targetId: String(targetUser._id),
+    details: `Force-revoked all active sessions for ${targetUser.name} (${targetUser.email}) — tokenVersion bumped to ${targetUser.tokenVersion}`,
+    ipAddress: params.ipAddress,
+  });
+
+  return targetUser;
+}
+
+export async function setUserAccountActiveState(params: {
+  targetUserId: string;
+  isActive: boolean;
+  actor: AdminTokenPayload;
+  ipAddress: string;
+}) {
+  const { mode } = await connectToDatabase();
+  let targetUser: any = null;
+
+  if (mode === 'mongodb') {
+    targetUser = await User.findByIdAndUpdate(
+      params.targetUserId,
+      { $set: { isActive: params.isActive }, $inc: { tokenVersion: 1 } },
+      { new: true }
+    ).lean();
+  } else {
+    const store = ensureLocalStore();
+    const idx = store.users.findIndex(
+      (u) => String(u._id) === String(params.targetUserId)
+    );
+    if (idx !== -1) {
+      store.users[idx].isActive = params.isActive;
+      store.users[idx].tokenVersion = Number(store.users[idx].tokenVersion || 0) + 1;
+      store.users[idx].updatedAt = new Date().toISOString();
+      persistLocalStore(store);
+      targetUser = store.users[idx];
+    }
+  }
+
+  if (!targetUser) return null;
+
+  invalidateUserTokenCache(String(targetUser._id));
+
+  await recordAuditLog({
+    action: params.isActive ? 'USER_ACCOUNT_REACTIVATED' : 'USER_ACCOUNT_SUSPENDED',
+    category: 'AUTH',
+    actor: params.actor,
+    targetType: 'User',
+    targetId: String(targetUser._id),
+    details: `${params.isActive ? 'Reactivated' : 'Suspended'} account ${targetUser.name} (${targetUser.email})`,
+    ipAddress: params.ipAddress,
+  });
+
+  return targetUser;
 }

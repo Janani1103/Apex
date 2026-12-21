@@ -25,6 +25,7 @@ export default function LiveJobBoardPage() {
   const [country, setCountry] = useState('All');
   const [category, setCategory] = useState('All');
   const [minSalary, setMinSalary] = useState(0);
+  const [sortBy, setSortBy] = useState<'featured' | 'salary-high' | 'positions-high'>('featured');
 
   const countries = useMemo(() => {
     const set = new Set<string>(['All']);
@@ -58,8 +59,16 @@ export default function LiveJobBoardPage() {
         if (!match) return false;
       }
       return true;
+    }).sort((a: any, b: any) => {
+      if (sortBy === 'salary-high') {
+        return Number(b.salaryMinUSD || 0) - Number(a.salaryMinUSD || 0);
+      }
+      if (sortBy === 'positions-high') {
+        return Number(b.headcount || 0) - Number(a.headcount || 0);
+      }
+      return 0;
     });
-  }, [allJobs, country, category, minSalary, search]);
+  }, [allJobs, country, category, minSalary, search, sortBy]);
 
   return (
     <div className="pt-28 pb-20 bg-slate-50 min-h-screen">
@@ -103,33 +112,34 @@ export default function LiveJobBoardPage() {
           </div>
         </div>
 
-        {/* Real-Time Filter Bar */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+        {/* Real-Time Filter & Sort Bar */}
+        <div className="relative rounded-3xl bg-white dark:bg-slate-900 border-2 border-sky-200/90 dark:border-sky-800/60 p-5 sm:p-6 shadow-luxury mb-8 overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-apex-navy via-apex-cobalt to-apex-blue" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end pt-1">
             <div className="lg:col-span-4">
-              <label className="block text-[11px] font-mono uppercase text-slate-500 font-bold mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-apex-cobalt mb-1.5">
                 Search Keyword / Job Title
               </label>
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                <Search className="w-4 h-4 text-apex-cobalt absolute left-3.5 top-3.5" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="e.g. HVAC, Welder, Caregiver, Chef, Dubai..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-apex-cobalt"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-apex-cobalt focus:ring-2 focus:ring-apex-blue/20 transition-all"
                 />
               </div>
             </div>
 
             <div className="lg:col-span-3">
-              <label className="block text-[11px] font-mono uppercase text-slate-500 font-bold mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-apex-cobalt mb-1.5">
                 Destination Country
               </label>
               <select
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:border-apex-cobalt"
+                className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:border-apex-cobalt focus:ring-2 focus:ring-apex-blue/20 transition-all"
               >
                 {countries.map((c) => (
                   <option key={c} value={c}>
@@ -140,13 +150,13 @@ export default function LiveJobBoardPage() {
             </div>
 
             <div className="lg:col-span-3">
-              <label className="block text-[11px] font-mono uppercase text-slate-500 font-bold mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-apex-cobalt mb-1.5">
                 Job Sector / Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:border-apex-cobalt"
+                className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:border-apex-cobalt focus:ring-2 focus:ring-apex-blue/20 transition-all"
               >
                 {categories.map((cat) => (
                   <option key={cat} value={cat}>
@@ -157,27 +167,53 @@ export default function LiveJobBoardPage() {
             </div>
 
             <div className="lg:col-span-2">
-              <label className="block text-[11px] font-mono uppercase text-slate-500 font-bold mb-1">
-                Min Salary (USD/EUR)
+              <label className="block text-xs font-bold uppercase tracking-wider text-apex-cobalt mb-1.5">
+                Min Salary (USD)
               </label>
               <select
                 value={minSalary}
                 onChange={(e) => setMinSalary(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:border-apex-cobalt"
+                className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:border-apex-cobalt focus:ring-2 focus:ring-apex-blue/20 transition-all"
               >
-                <option value={0}>Any Salary Package</option>
-                <option value={900}>$900+ / Month</option>
-                <option value={1200}>$1,200+ / Month</option>
-                <option value={1400}>$1,400+ / Month</option>
+                <option value={0}>Any Salary</option>
+                <option value={900}>$900+ / Mo</option>
+                <option value={1200}>$1,200+ / Mo</option>
+                <option value={1400}>$1,400+ / Mo</option>
               </select>
             </div>
           </div>
 
-          <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span className="flex items-center gap-1.5">
-              <Filter className="w-3.5 h-3.5 text-apex-cobalt" />
-              Showing <strong>{filteredJobs.length}</strong> active verified overseas job orders
-            </span>
+          <div className="mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 mr-1">
+                <Sparkles className="w-4 h-4 text-apex-blue" />
+                Sort By:
+              </span>
+              {[
+                { id: 'featured', label: 'Featured' },
+                { id: 'salary-high', label: 'Highest Salary' },
+                { id: 'positions-high', label: 'Most Vacancies' },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setSortBy(opt.id as 'featured' | 'salary-high' | 'positions-high')}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
+                    sortBy === opt.id
+                      ? 'bg-gradient-to-r from-apex-navy via-apex-cobalt to-apex-blue text-white shadow-md scale-[1.03]'
+                      : 'bg-sky-50 hover:bg-sky-100 text-apex-navy border border-sky-200/80'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-600">
+              <span className="flex items-center gap-1.5 font-medium">
+                <Filter className="w-4 h-4 text-apex-cobalt" />
+                Showing <strong className="text-apex-cobalt font-bold">{filteredJobs.length}</strong> active jobs
+              </span>
             {(search || country !== 'All' || category !== 'All' || minSalary > 0) && (
               <button
                 type="button"
@@ -192,6 +228,7 @@ export default function LiveJobBoardPage() {
                 Reset Filters
               </button>
             )}
+            </div>
           </div>
         </div>
 
@@ -226,35 +263,35 @@ export default function LiveJobBoardPage() {
                     {job.title}
                   </h2>
 
-                  <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-[13px] sm:text-xs text-slate-600">
                     <span className="inline-flex items-center gap-1.5 font-medium">
-                      <Building2 className="w-4 h-4 text-apex-cobalt" />
+                      <Building2 className="w-4 h-4 text-apex-cobalt shrink-0" />
                       Employer: <strong>{job.employerCompany}</strong>
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-medium">
-                      <Users className="w-4 h-4 text-emerald-600" />
+                      <Users className="w-4 h-4 text-emerald-600 shrink-0" />
                       Required Quota: <strong>{job.headcount} Vacancies</strong>
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-medium">
-                      <Clock className="w-4 h-4 text-slate-400" />
+                      <Clock className="w-4 h-4 text-slate-400 shrink-0" />
                       Contract: <strong>{job.contractDuration}</strong>
                     </span>
                   </div>
 
-                  <p className="text-sm text-slate-700 leading-relaxed pt-1">
+                  <p className="text-[14.5px] sm:text-sm text-slate-700 leading-relaxed pt-1">
                     {job.description}
                   </p>
 
                   {/* Requirements & Benefits */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3">
                     <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
-                      <div className="text-[11px] font-mono uppercase text-slate-500 font-bold mb-2">
+                      <div className="text-xs sm:text-[11px] font-mono uppercase text-slate-500 font-bold mb-2">
                         CANDIDATE REQUIREMENTS
                       </div>
-                      <ul className="space-y-1.5 text-xs text-slate-700">
+                      <ul className="space-y-2 text-[13.5px] sm:text-xs text-slate-700">
                         {(job.requirements || []).map((req: string, i: number) => (
                           <li key={i} className="flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-apex-cobalt mt-1.5 shrink-0" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-apex-cobalt mt-2 sm:mt-1.5 shrink-0" />
                             <span>{req}</span>
                           </li>
                         ))}
@@ -262,16 +299,16 @@ export default function LiveJobBoardPage() {
                     </div>
 
                     <div className="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200/70">
-                      <div className="text-[11px] font-mono uppercase text-emerald-800 font-bold mb-2">
+                      <div className="text-xs sm:text-[11px] font-mono uppercase text-emerald-800 font-bold mb-2">
                         INCLUDED BENEFITS &amp; PERKS
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {(job.benefits || []).map((ben: string, i: number) => (
                           <span
                             key={i}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-800 text-xs font-medium"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-lg bg-white border border-emerald-200 text-emerald-800 text-[13px] sm:text-xs font-medium"
                           >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                             {ben}
                           </span>
                         ))}
@@ -283,14 +320,14 @@ export default function LiveJobBoardPage() {
                 {/* Right Salary & Apply Column */}
                 <div className="lg:w-64 shrink-0 rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col justify-between gap-4">
                   <div>
-                    <div className="text-[11px] font-mono uppercase text-slate-400 font-bold">
+                    <div className="text-xs sm:text-[11px] font-mono uppercase text-slate-400 font-bold">
                       VERIFIED SALARY PACKAGE
                     </div>
                     <div className="text-lg font-bold text-apex-cobalt mt-1 flex items-center gap-1">
                       <DollarSign className="w-4 h-4 shrink-0" />
                       <span>{job.salaryRange}</span>
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-2">
+                    <p className="text-xs sm:text-[11px] text-slate-500 mt-2">
                       Includes SLBFE contract registration &amp; embassy visa guidance.
                     </p>
                   </div>
@@ -303,7 +340,7 @@ export default function LiveJobBoardPage() {
                     )}&category=${encodeURIComponent(
                       job.category
                     )}&country=${encodeURIComponent(job.country)}`}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-apex-cobalt hover:bg-apex-navy text-white text-xs font-bold transition-all shadow-sm"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-gradient-to-r from-apex-cobalt to-apex-blue hover:from-apex-navy hover:to-apex-cobalt text-white text-sm font-bold transition-all shadow-md hover:shadow-lg"
                   >
                     <Briefcase className="w-4 h-4" />
                     <span>Apply for This Job</span>

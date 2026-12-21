@@ -9,6 +9,12 @@ export interface IUser extends Document {
   passwordHash: string;
   role: UserRole;
   isActive: boolean;
+  tokenVersion: number;
+  twoFactorEnabled: boolean;
+  twoFactorSecret?: string;
+  twoFactorBackupCodes?: string[];
+  lastLoginIp?: string;
+  lastLoginUserAgent?: string;
   clientCode?: string;
   linkedRecordType?: 'Worker' | 'VisaInquiry';
   linkedRecordId?: string;
@@ -26,6 +32,12 @@ const UserSchema = new Schema<IUser>(
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ['SUPER_ADMIN', 'STAFF', 'CLIENT'], default: 'STAFF', index: true },
     isActive: { type: Boolean, default: true },
+    tokenVersion: { type: Number, default: 0 },
+    twoFactorEnabled: { type: Boolean, default: false },
+    twoFactorSecret: { type: String, default: '', select: false },
+    twoFactorBackupCodes: { type: [String], default: [], select: false },
+    lastLoginIp: { type: String, default: '' },
+    lastLoginUserAgent: { type: String, default: '' },
     clientCode: { type: String, sparse: true, index: true },
     linkedRecordType: { type: String, enum: ['Worker', 'VisaInquiry'] },
     linkedRecordId: { type: String },
